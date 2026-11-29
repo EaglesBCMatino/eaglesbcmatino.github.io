@@ -7,7 +7,7 @@
    Se cambi molto la grafica e vuoi forzare l'aggiornamento per tutti,
    aumenta il numero di VERSIONE qui sotto.
    ========================================================= */
-var VERSIONE = "eagles-v11";
+var VERSIONE = "eagles-v12";
 
 /* Notifiche push (OneSignal): il codice di OneSignal vive dentro questo stesso
    service worker. Se la rete non c'è al momento dell'installazione, l'app
@@ -58,7 +58,9 @@ self.addEventListener("fetch", function (e) {
   if (paginaOdati) {
     // prima la rete, poi la copia salvata
     e.respondWith(
-      fetch(req).then(function (res) { return salva(req, res); }).catch(function () {
+      // cache: "no-cache" = chiede sempre al server se il file è cambiato
+      // (GitHub Pages altrimenti lascia usare copie vecchie fino a 10 minuti)
+      fetch(req, { cache: "no-cache" }).then(function (res) { return salva(req, res); }).catch(function () {
         return caches.match(req, { ignoreSearch: true })   // articolo.html?id=... usa la stessa pagina
           .then(function (r) {
             if (r) return r;
