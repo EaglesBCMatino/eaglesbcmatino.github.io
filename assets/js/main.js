@@ -69,6 +69,14 @@
   function ipToOuts(ip) { var w = Math.floor(ip), f = Math.round((ip - w) * 10); return w * 3 + f; }
   function fmt3(x) { if (!isFinite(x)) return "-"; var s = x.toFixed(3); return x < 1 ? s.replace(/^0/, "") : s; }
 
+  /* numero di maglia facoltativo: se manca non si mostra "#" */
+  function hasNum(p) { return p.numero !== null && p.numero !== undefined && p.numero !== ""; }
+  function numTag(p) { return hasNum(p) ? "#" + p.numero + " " : ""; }
+  function byNumber(a, b) {
+    if (hasNum(a) !== hasNum(b)) return hasNum(a) ? -1 : 1;           // prima chi ha il numero
+    return hasNum(a) ? a.numero - b.numero : String(a.nome).localeCompare(b.nome);
+  }
+
   /* statistiche calcolate */
   function bat(p) {
     var b = p.battuta || {}, AB = b.AB || 0, H = b.H || 0, BB = b.BB || 0;
@@ -321,7 +329,7 @@
     if (!items.length) return '<p class="empty">Statistiche in arrivo.</p>';
     return items.map(function (i) {
       return '<div class="leader"><div class="lbl">' + i[0] + " · " + i[1] + '</div><div class="stat" data-count="' + i[2].s[i[0]] + '" data-dec="' + i[3] + '"' + (i[4] ? " data-strip" : "") + ">0</div>" +
-        '<div class="who">#' + i[2].p.numero + " " + esc(i[2].p.nome) + "</div></div>";
+        '<div class="who">' + esc(numTag(i[2].p) + i[2].p.nome) + "</div></div>";
     }).join("");
   }
 
@@ -551,16 +559,16 @@
       var rows = l
         ? [["ERA", l.ERA.toFixed(2)], ["W-L", l.W + "-" + l.L], ["IP", l.IP], ["SO", l.SO], ["WHIP", l.WHIP.toFixed(2)], ["AVG", fmt3(b.AVG)]]
         : [["AVG", fmt3(b.AVG)], ["OBP", fmt3(b.OBP)], ["HR", b.HR], ["RBI", b.RBI], ["H", b.H], ["SB", b.SB]];
-      var photo = p.foto ? '<img class="ph" src="' + esc(p.foto) + '" alt="' + esc(p.nome) + '" loading="lazy">' : '<span class="bignum">' + p.numero + "</span>";
+      var photo = p.foto ? '<img class="ph" src="' + esc(p.foto) + '" alt="' + esc(p.nome) + '" loading="lazy">' : '<span class="bignum">' + (hasNum(p) ? esc(p.numero) : "") + "</span>";
       return '<button class="pcard" aria-label="' + esc(p.nome) + ', mostra statistiche"><div class="pcard__inner">' +
         '<div class="pcard__face pcard__front"><div class="frame"><div class="photo">' + photo + '<img class="mini-logo" src="assets/img/logo-240.png" alt=""></div>' +
         '<div class="plate">' + (p.posizione ? '<div class="pos"' + (p.posizione.length > 2 ? ' style="font-size:.72rem"' : "") + ">" + esc(p.posizione) + "</div>" : "") + "<strong>" + esc(p.nome) + "</strong><span>" + esc(p.ruolo) + "</span></div></div></div>" +
-        '<div class="pcard__face pcard__back"><div class="frame"><h4>#' + p.numero + " " + esc(p.nome) + '</h4><div class="bio">' + [p.ruolo, p.batte ? "Batte " + p.batte : "", p.lancia ? "Lancia " + p.lancia : ""].filter(Boolean).map(esc).join(" · ") + "</div>" +
+        '<div class="pcard__face pcard__back"><div class="frame"><h4>' + esc(numTag(p) + p.nome) + '</h4><div class="bio">' + [p.ruolo, p.batte ? "Batte " + p.batte : "", p.lancia ? "Lancia " + p.lancia : ""].filter(Boolean).map(esc).join(" · ") + "</div>" +
         "<table>" + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
         '<div class="flip-hint">Stagione ' + esc(CFG.stagione) + "</div></div></div></div></button>";
     }
     function draw() {
-      var list = PLAYERS.filter(function (p) { return cur === "Tutti" || p.ruolo === cur; }).sort(function (a, b) { return a.numero - b.numero; });
+      var list = PLAYERS.filter(function (p) { return cur === "Tutti" || p.ruolo === cur; }).sort(byNumber);
       grid.classList.remove("visible"); grid.innerHTML = list.map(card).join("") || '<p class="empty">Nessun giocatore in questo ruolo.</p>';
       requestAnimationFrame(function () { grid.classList.add("visible"); });
     }
@@ -579,7 +587,7 @@
     var PCOLS = [["Lanciatore", "nome"], ["G"], ["IP"], ["W"], ["L"], ["SV"], ["H"], ["ER"], ["BB"], ["SO"], ["ERA", 0, 2], ["WHIP", 0, 2]];
     var tabs = $("#stat-tabs"), wrap = $("#stat-table"), mode = "bat", sortKey = "AVG", asc = false;
     function rowsFor() {
-      return PLAYERS.map(function (p) { var s = mode === "bat" ? bat(p) : pit(p); if (!s) return null; s.nome = "#" + p.numero + " " + p.nome; return s; }).filter(Boolean);
+      return PLAYERS.map(function (p) { var s = mode === "bat" ? bat(p) : pit(p); if (!s) return null; s.nome = numTag(p) + p.nome; return s; }).filter(Boolean);
     }
     function drawTable() {
       var cols = mode === "bat" ? BCOLS : PCOLS, rows = rowsFor();
