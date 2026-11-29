@@ -41,7 +41,7 @@ const messaggi = [];   // { topic, titolo, testo, url }
   const vecchi = new Set(a.map((n) => n.id));
   b.filter((n) => n.id && !vecchi.has(n.id)).slice(0, 3).forEach((n) => messaggi.push({
     topic: "news", titolo: "📰 " + n.titolo, testo: n.sommario || "Nuovo articolo sul sito degli Eagles",
-    url: `${SITO}articolo?id=${encodeURIComponent(n.id)}`
+    url: /^[a-z0-9-]+$/i.test(n.id) ? `${SITO}articoli/${n.id}` : `${SITO}articolo?id=${encodeURIComponent(n.id)}`
   }));
 }
 
