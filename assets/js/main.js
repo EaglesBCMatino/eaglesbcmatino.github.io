@@ -47,6 +47,7 @@
   }
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PAGE = document.body.getAttribute("data-page") || "";
+  var IS_APP = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   var BALL = "assets/img/ball.svg";
 
   /* ---------- utilità ---------- */
@@ -227,7 +228,7 @@
       try { sessionStorage.setItem("eagles-wipe", "1"); } catch (err) {}
       document.body.classList.remove("menu-open");
       wipe.classList.remove("out"); wipe.classList.add("in");
-      setTimeout(function () { location.href = href; }, 430);
+      setTimeout(function () { goTo(href); }, 430);
     });
     // tornando indietro col browser la pagina può arrivare dalla cache: togli la tendina
     window.addEventListener("pageshow", function (ev) { if (ev.persisted && wipe) { wipe.classList.remove("in", "cover"); document.documentElement.classList.remove("show-wipe"); } });
@@ -1144,47 +1145,68 @@
      - registra il service worker (sw.js): app più veloce e consultabile offline
      - Android/Chrome/Edge: pulsante "Installa" che apre la finestra di installazione
      - iPhone/iPad: Apple non permette l'installazione automatica, mostriamo le istruzioni */
-  /* solo nell'app: il tasto "indietro" sulla prima pagina chiede "Vuoi uscire?" invece di chiudere subito */
+  /* solo nell'app: il tasto "indietro" da qualsiasi pagina chiede subito "Vuoi uscire?".
+     Nell'app si cambia pagina senza accumulare cronologia, cos\u00ec "S\u00ec, esci" pu\u00f2 chiudere l'app. */
+  function goTo(href) { if (IS_APP) location.replace(href); else location.href = href; }
   function initExitGuard() {
-    var KEY = "eaglesExit";
-    try {
-      if (!sessionStorage.getItem("eagles-exit") && !(history.state && history.state[KEY])) {   // prima pagina aperta dall'icona
-        sessionStorage.setItem("eagles-exit", "1");
-        history.replaceState(Object.assign({}, history.state, { eaglesExit: "base" }), "", location.href);
-        history.pushState({ eaglesExit: "top" }, "", location.href);
-      }
-    } catch (e) { return; }
-    var modal = null;
-    function close() { if (!modal) return; var m = modal; modal = null; m.classList.remove("open"); setTimeout(function () { m.remove(); }, 300); }
-    function stay() { close(); try { history.pushState({ eaglesExit: "top" }, "", location.href); } catch (e) {} }
+    // link interni: sostituiscono la pagina invece di aggiungerla alla cronologia
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      var a = e.target.closest && e.target.closest("a"); if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || a.target === "_blank" || a.hasAttribute("download") || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      if (a.origin !== location.origin || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+      e.preventDefault(); location.replace(a.href);
+    });
+
+    var modal = null, watcher = null, legacy = !("CloseWatcher" in window);
+    function closeModal() { if (!modal) return; var m = modal; modal = null; m.classList.remove("open"); setTimeout(function () { m.remove(); }, 300); }
+    function onBack() {
+      var lb = $(".lightbox.open"), other = $(".install-modal.open:not(.exit-modal)");
+      if (lb) { var x = $(".lb-close", lb); if (x) x.click(); }                 // prima chiude foto aperte o finestre
+      else if (other) other.click();
+      else if (document.body.classList.contains("menu-open")) document.body.classList.remove("menu-open");
+      else if (modal) closeModal();
+      else ask();
+    }
+    function arm() {
+      if (legacy) { try { history.pushState({ eaglesExit: "top" }, "", location.href); } catch (e) {} return; }
+      try { watcher = new CloseWatcher(); watcher.onclose = function () { watcher = null; onBack(); arm(); }; } catch (e) {}
+    }
+    function disarm() { if (watcher) { watcher.onclose = null; watcher.destroy(); watcher = null; } }
     function ask() {
-      if (modal) return;
       modal = document.createElement("div"); modal.className = "install-modal exit-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
       modal.innerHTML = '<div class="install-modal__box"><img src="assets/img/icon-192.png" alt=""><h3>Vuoi uscire?</h3>' +
         '<p class="exit-hint" hidden>Premi di nuovo <b>indietro</b> per chiudere l\u2019app.</p>' +
         '<div class="exit-btns"><button class="btn btn--ghost exit-no">No</button><button class="btn exit-yes">S\u00ec, esci</button></div></div>';
       document.body.appendChild(modal);
-      requestAnimationFrame(function () { modal && modal.classList.add("open"); });
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal || e.target.closest(".exit-no")) return stay();
+      var m = modal; requestAnimationFrame(function () { m.classList.add("open"); });
+      m.addEventListener("click", function (e) {
+        if (e.target === m || e.target.closest(".exit-no")) {
+          closeModal();
+          if (!watcher && !legacy) arm();
+          return;
+        }
         if (e.target.closest(".exit-yes")) {
           try { window.close(); } catch (err) {}
-          // se il telefono non lascia chiudere l'app via codice, basta un altro "indietro"
+          // se il telefono non lascia chiudere l'app (es. aperta da una notifica), basta un altro "indietro"
           setTimeout(function () {
-            if (!modal) return;
-            modal.querySelector(".exit-hint").hidden = false;
-            modal.querySelector(".exit-btns").innerHTML = '<button class="btn btn--ghost exit-no">Resta</button>';
-          }, 250);
+            if (modal !== m) return;
+            disarm();
+            if (legacy) m.querySelector(".exit-hint").innerHTML = "Chiudi l\u2019app dalle <b>app recenti</b>.";
+            m.querySelector(".exit-hint").hidden = false;
+            m.querySelector(".exit-btns").innerHTML = '<button class="btn btn--ghost exit-no">Resta</button>';
+          }, 300);
         }
       });
     }
-    window.addEventListener("popstate", function (e) {
-      if (e.state && e.state[KEY] === "base") {
-        var menu = document.body.classList.contains("menu-open");
-        if (menu) { document.body.classList.remove("menu-open"); return stay(); }
-        ask();
-      } else close();
-    });
+    if (legacy) {
+      // telefoni vecchi: una voce "finta" nella cronologia intercetta il tasto indietro
+      try { if (!(history.state && history.state.eaglesExit === "top")) { history.replaceState(Object.assign({}, history.state, { eaglesExit: "base" }), "", location.href); arm(); } } catch (e) {}
+      window.addEventListener("popstate", function (e) {
+        if (e.state && e.state.eaglesExit === "base") { onBack(); arm(); }
+      });
+    } else arm();
   }
 
   function initApp() {
