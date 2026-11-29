@@ -28,8 +28,11 @@ window.EAGLES_CONFIG = {
     email: "eaglesbcmatino@gmail.com",
     telefono: "",                            // ← lascia "" per non mostrarlo
     indirizzoCampo: "Campo da baseball “Delle Castelle”, Matino (LE)",
-    lat: 40.0378,
-    lon: 18.1108
+    lat: 40.0371817,
+    lon: 18.1116103,
+    // come si chiama il campo su Google Maps (serve per mappa e indicazioni)
+    mappaNome: "Campo Di Baseball Delle Castelle Matino",
+    mappaPlaceId: "ChIJc9RwyPYcRBMRtIIF28ls0j0"
   },
 
   // Lascia "" i social che non usate: non verranno mostrati.
