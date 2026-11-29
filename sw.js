@@ -7,7 +7,7 @@
    Se cambi molto la grafica e vuoi forzare l'aggiornamento per tutti,
    aumenta il numero di VERSIONE qui sotto.
    ========================================================= */
-var VERSIONE = "eagles-v15";
+var VERSIONE = "eagles-v16";
 
 /* Notifiche push (OneSignal): il codice di OneSignal vive dentro questo stesso
    service worker. Se la rete non c'è al momento dell'installazione, l'app
