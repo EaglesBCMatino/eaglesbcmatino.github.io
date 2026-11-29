@@ -1,0 +1,43 @@
+# Invia le notifiche push quando cambiano i contenuti del sito.
+# Parte da solo a ogni modifica di news, stagioni, giocatori o media.
+# Serve un "secret" nel repository: ONESIGNAL_REST_API_KEY
+# (Settings → Secrets and variables → Actions → New repository secret).
+name: Notifiche push
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/news.js"
+      - "data/stagioni.js"
+      - "data/giocatori.js"
+      - "data/media.js"
+
+permissions:
+  contents: read
+
+jobs:
+  invia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Aspetta che GitHub Pages pubblichi la nuova versione del sito,
+      # così chi tocca la notifica trova già il contenuto aggiornato.
+      - name: Attesa pubblicazione sito
+        run: sleep 120
+
+      - name: Invio notifiche
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          PRIMA: ${{ github.event.before }}
+          DOPO: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          SITO_URL: ${{ vars.SITO_URL }}
+        run: node .github/scripts/notifiche.mjs
