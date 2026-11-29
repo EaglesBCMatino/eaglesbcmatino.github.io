@@ -45,7 +45,7 @@ window.EAGLES_GIOCATORI = [
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 0, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: null, nome: "Musio Gabriele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 32, nome: "Musio Gabriele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 27, nome: "De Marco Armando", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
