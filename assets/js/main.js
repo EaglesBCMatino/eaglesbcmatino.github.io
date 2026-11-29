@@ -909,7 +909,7 @@
     }
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; mode = b.getAttribute("data-m");
-      try { history.replaceState(null, "", "#" + mode); } catch (err) {}
+      try { history.replaceState(history.state, "", "#" + mode); } catch (err) {}
       draw();
     });
 
@@ -1144,12 +1144,55 @@
      - registra il service worker (sw.js): app più veloce e consultabile offline
      - Android/Chrome/Edge: pulsante "Installa" che apre la finestra di installazione
      - iPhone/iPad: Apple non permette l'installazione automatica, mostriamo le istruzioni */
+  /* solo nell'app: il tasto "indietro" sulla prima pagina chiede "Vuoi uscire?" invece di chiudere subito */
+  function initExitGuard() {
+    var KEY = "eaglesExit";
+    try {
+      if (!sessionStorage.getItem("eagles-exit") && !(history.state && history.state[KEY])) {   // prima pagina aperta dall'icona
+        sessionStorage.setItem("eagles-exit", "1");
+        history.replaceState(Object.assign({}, history.state, { eaglesExit: "base" }), "", location.href);
+        history.pushState({ eaglesExit: "top" }, "", location.href);
+      }
+    } catch (e) { return; }
+    var modal = null;
+    function close() { if (!modal) return; var m = modal; modal = null; m.classList.remove("open"); setTimeout(function () { m.remove(); }, 300); }
+    function stay() { close(); try { history.pushState({ eaglesExit: "top" }, "", location.href); } catch (e) {} }
+    function ask() {
+      if (modal) return;
+      modal = document.createElement("div"); modal.className = "install-modal exit-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
+      modal.innerHTML = '<div class="install-modal__box"><img src="assets/img/icon-192.png" alt=""><h3>Vuoi uscire?</h3>' +
+        '<p class="exit-hint" hidden>Premi di nuovo <b>indietro</b> per chiudere l\u2019app.</p>' +
+        '<div class="exit-btns"><button class="btn btn--ghost exit-no">No</button><button class="btn exit-yes">S\u00ec, esci</button></div></div>';
+      document.body.appendChild(modal);
+      requestAnimationFrame(function () { modal && modal.classList.add("open"); });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal || e.target.closest(".exit-no")) return stay();
+        if (e.target.closest(".exit-yes")) {
+          try { window.close(); } catch (err) {}
+          // se il telefono non lascia chiudere l'app via codice, basta un altro "indietro"
+          setTimeout(function () {
+            if (!modal) return;
+            modal.querySelector(".exit-hint").hidden = false;
+            modal.querySelector(".exit-btns").innerHTML = '<button class="btn btn--ghost exit-no">Resta</button>';
+          }, 250);
+        }
+      });
+    }
+    window.addEventListener("popstate", function (e) {
+      if (e.state && e.state[KEY] === "base") {
+        var menu = document.body.classList.contains("menu-open");
+        if (menu) { document.body.classList.remove("menu-open"); return stay(); }
+        ask();
+      } else close();
+    });
+  }
+
   function initApp() {
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     }
     var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-    if (standalone) { initPush(); return; }       // già aperto come app: solo qui le notifiche
+    if (standalone) { initPush(); initExitGuard(); return; }       // già aperto come app: solo qui le notifiche
     var ua = navigator.userAgent;
     var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var mobile = window.matchMedia && matchMedia("(max-width: 900px), (pointer: coarse)").matches;
