@@ -1,7 +1,8 @@
 /* =========================================================
    ROSTER E STATISTICHE
 
-   Campi (ruolo, posizione, batte e lancia sono facoltativi: lascia "" se non li sai):
+   Campi (ruolo, posizione, batte e lancia sono facoltativi: lascia "" se non li sai;
+   numero: scrivi null se il numero di maglia non è ancora assegnato):
    - numero, nome, ruolo ("Lanciatore", "Ricevitore", "Interno", "Esterno")
    - posizione: sigla (P, C, 1B, 2B, 3B, SS, LF, CF, RF, DH)
    - batte / lancia: "D" destro, "S" sinistro, "E" entrambi
@@ -16,33 +17,37 @@
 window.EAGLES_GIOCATORI = [
   { numero: 7, nome: "Giuri Francesco", ruolo: "Interno", posizione: "2B", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 6, nome: "Corsano Dario", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
+  { numero: 6, nome: "Corsano Dario Salvatore", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 12, nome: "Scarlino Matteo", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
+  { numero: null, nome: "Scarlino Matteo", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 21, nome: "Scarlino Federico", ruolo: "Ricevitore", posizione: "C", batte: "", lancia: "", foto: "",
+  { numero: 8, nome: "Scarlino Federico", ruolo: "Ricevitore", posizione: "C", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 33, nome: "Scarlino Aldo", ruolo: "Esterno", posizione: "CF", batte: "", lancia: "", foto: "",
+  { numero: 99, nome: "Scarlino Aldo", ruolo: "Esterno", posizione: "CF", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 4, nome: "Calzolaro Rodolfo", ruolo: "Lanciatore", posizione: "P/1B", batte: "", lancia: "", foto: "",
+  { numero: 16, nome: "Calzolaro Rodolfo", ruolo: "Lanciatore", posizione: "P/1B", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 },
     lancio:  { G: 0, IP: 0, W: 0, L: 0, SV: 0, H: 0, ER: 0, BB: 0, SO: 0 } },
-  { numero: 18, nome: "Lezzi Daniele", ruolo: "Interno", posizione: "1B", batte: "", lancia: "", foto: "",
+  { numero: 22, nome: "Lezzi Daniele", ruolo: "Interno", posizione: "1B", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 9, nome: "Stefanelli Michele", ruolo: "Esterno", posizione: "RF", batte: "", lancia: "", foto: "",
+  { numero: 58, nome: "Stefanelli Michele", ruolo: "Esterno", posizione: "RF", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 15, nome: "Strummiello Francesco", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 66, nome: "Strummiello Francesco", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 27, nome: "Strummiello Simone", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: null, nome: "Strummiello Simone", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 11, nome: "Raia Francesco", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 95, nome: "Raia Francesco", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 22, nome: "Costa Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 29, nome: "Costa Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 23, nome: "Nuzzaci Gianluca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: null, nome: "Nuzzaci Gianluca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 24, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: null, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 25, nome: "Musio Gabriele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: null, nome: "Musio Gabriele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+    battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
+  { numero: 27, nome: "De Marco Armando", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+    battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
+  { numero: 23, nome: "Marsano Alessio", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } }
 ];
