@@ -9,7 +9,7 @@
    - testo: paragrafi separati da una riga vuota. **grassetto** funziona.
    ========================================================= */
   {
-    id: "prova-notifiche",
+    id: "prova-notifiche-2",
     titolo: "Prova notifiche Eagles",
     data: "2026-11-29",
     categoria: "Società",
