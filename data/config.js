@@ -44,7 +44,7 @@ window.EAGLES_CONFIG = {
   // NOTIFICHE (solo per chi ha installato l'app sul telefono).
   // Incolla qui l'"App ID" di OneSignal (Settings → Keys & IDs).
   // Se resta vuoto, la campanella delle notifiche non compare.
-  onesignalAppId: "",
+  onesignalAppId: "d831e3db-1ad5-4c2d-bf04-93c6d9cf5eb6",
 
   /* SAFEGUARDING (D.Lgs. 39/2021 e 36/2021)
      Le società affiliate devono nominare il Responsabile contro abusi,
@@ -56,7 +56,7 @@ window.EAGLES_CONFIG = {
        "in fase di adozione". */
   safeguarding: {
     responsabile: "Da nominare",
-    email: "safeguarding@eaglesmatino.it",   // ← meglio un indirizzo dedicato, letto solo dal responsabile
+    email: "",                                 // ← email del responsabile (lascia "" per non mostrarla)
     telefono: "",
     dataAdozione: "",                          // es. "2027-01-15"
     modello: "",
