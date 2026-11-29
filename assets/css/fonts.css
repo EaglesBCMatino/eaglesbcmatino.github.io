@@ -1,0 +1,11 @@
+/* =========================================================
+   CARATTERI OSPITATI SUL SITO (niente richieste a Google)
+   File in assets/fonts/, solo caratteri latini (più leggeri).
+   ========================================================= */
+@font-face { font-family: "Graduate"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/Graduate-Regular.woff) format("woff"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/Barlow-Regular.woff) format("woff"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/Barlow-Medium.woff) format("woff"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/Barlow-SemiBold.woff) format("woff"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/BarlowCondensed-Medium.woff) format("woff"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/BarlowCondensed-SemiBold.woff) format("woff"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/BarlowCondensed-Bold.woff) format("woff"); }

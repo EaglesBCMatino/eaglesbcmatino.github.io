@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eagles B.C. Matino – Baseball a Matino dal 1977</title>
+<meta name="description" content="Sito ufficiale dell'A.S.D. Eagles B.C. Matino: news, calendario, statistiche e storia del baseball a Matino.">
+<meta name="theme-color" content="#071538">
+<meta property="og:title" content="Eagles B.C. Matino – Baseball a Matino dal 1977">
+<meta property="og:description" content="Sito ufficiale dell'A.S.D. Eagles B.C. Matino: news, calendario, statistiche e storia del baseball a Matino.">
+<meta property="og:image" content="assets/img/logo.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eagles">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){var d=document.documentElement;try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!sessionStorage.getItem("eagles-seen"))d.classList.add("show-loader");else if(sessionStorage.getItem("eagles-wipe"))d.classList.add("show-wipe");}catch(e){}})();</script>
+</head>
+<body data-page="home">
+<div class="loader" aria-hidden="true">
+  <div class="loader__stage">
+    <svg class="loader__bat" viewBox="0 0 150 18"><rect x="0" y="5" width="30" height="8" rx="3" fill="#8b5a2b"/><path d="M28 4 L146 1 Q150 9 146 17 L28 14 Z" fill="#e0b07a"/><circle cx="3" cy="9" r="5" fill="#8b5a2b"/></svg>
+    <img class="loader__ball" src="assets/img/ball.svg" alt="">
+    <div class="loader__shadow"></div>
+    <div class="loader__text"><span style="animation-delay:0.25s">P</span><span style="animation-delay:0.31s">L</span><span style="animation-delay:0.37s">A</span><span style="animation-delay:0.43s">Y</span><span style="animation-delay:0.49s">&nbsp;</span><span style="animation-delay:0.55s">B</span><span style="animation-delay:0.61s">A</span><span style="animation-delay:0.67s">L</span><span style="animation-delay:0.73s">L</span><span style="animation-delay:0.79s">!</span></div>
+  </div>
+</div>
+<div class="wipe" aria-hidden="true"><img src="assets/img/ball.svg" alt=""></div>
+<div id="site-header"></div>
+<main id="main">
+
+<section class="hero">
+  <svg class="hero__diamond" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="draw" d="M600 560 L820 340 L600 120 L380 340 Z"/>
+  <path class="draw" d="M600 560 L-40 -80 M600 560 L1240 -80"/>
+  <path class="draw" d="M80 40 Q600 -260 1120 40"/>
+  <path class="draw" d="M470 430 Q600 250 730 430"/>
+  <circle class="draw" cx="600" cy="345" r="26"/>
+</svg>
+  <img class="hero__pitch" src="assets/img/ball.svg" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="reveal">
+      <div class="hero__kicker">A.S.D. Eagles B.C. &middot; Matino (LE)</div>
+      <h1>Eagles<span class="gold">B.C. Matino</span></h1>
+      <p class="lead">Dal 1977 il baseball è di casa a Matino. Ora tocca a noi: ali spiegate, mazza alta.</p>
+      <div class="hero__ctas">
+        <a class="btn" href="calendario.html"><img src="assets/img/ball.svg" alt="">Calendario</a>
+        <a class="btn btn--ghost" href="storia.html">La nostra storia</a>
+      </div>
+      <div class="hero-sponsor" id="hero-sponsor"></div>
+    </div>
+    <div class="hero__logo reveal"><img src="assets/img/logo.png" alt="Logo Eagles B.C. Matino" title="Cliccami!"></div>
+  </div>
+  <svg class="hero__edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 30 Q600 -10 1200 30 L1200 60 Z" fill="currentColor"/></svg>
+</section>
+
+<section>
+  <div class="container home-grid">
+    <div class="reveal">
+      <div class="section-title"><div><div class="eyebrow">Sul diamante</div><h2>Prossima partita</h2></div><a class="link-more" href="calendario.html">Tutto il calendario <span>→</span></a></div>
+      <div id="next-game"></div>
+      <p id="last-result" style="margin-top:1rem;color:var(--muted)"></p>
+    </div>
+    <div class="reveal">
+      <div class="section-title"><div><div class="eyebrow">Gioca con noi</div><h2>Prova la battuta</h2></div></div>
+      <div class="batting" tabindex="0" aria-label="Mini gioco battuta: premi Batti o la barra spaziatrice quando la palla arriva nel riquadro">
+        <div class="batting__hud">
+          <span>Valide <b class="led" data-hits>0</b></span>
+          <span>Strike <span class="dots strikes"><i></i><i></i><i></i></span></span>
+          <span>Record <b class="led" data-best>0</b></span>
+        </div>
+        <div class="batting__lane">
+          <div class="batting__dirt"></div><div class="batting__mound"></div><div class="batting__plate"></div>
+          <div class="batting__zone"></div><div class="batting__bat"></div>
+          <img class="batting__ball" src="assets/img/ball.svg" alt="">
+          <div class="batting__msg" aria-live="polite"></div>
+        </div>
+        <button class="btn batting__btn" data-swing>Gioca</button>
+        <small>Batti quando la palla è nel riquadro tratteggiato. Puoi anche toccare il campo o usare la barra spaziatrice. 3 strike e sei eliminato.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-cream">
+  <div class="container">
+    <div class="section-title reveal"><div><div class="eyebrow">Dal club</div><h2>Ultime notizie</h2></div><a class="link-more" href="news.html">Tutte le news <span>→</span></a></div>
+    <div class="news-grid reveal-stagger" id="latest-news"></div>
+  </div>
+</section>
+
+<section class="band-navy">
+  <div class="container">
+    <div class="section-title reveal"><div><div class="eyebrow" style="color:var(--gold)">Stagione</div><h2>I leader della squadra</h2></div><a class="link-more" style="color:var(--gold)" href="squadra.html">Roster e statistiche <span>→</span></a></div>
+    <div class="leaders reveal-stagger" id="leaders"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container home-grid">
+    <div class="reveal">
+      <div class="eyebrow">Dal 1977</div>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);color:var(--navy)">Quasi mezzo secolo di baseball tra gli ulivi</h2>
+      <p>Nell’autunno del 1977 Raffaele Zappia portò mazze e guantoni ai ragazzi di Matino. Da quel campo sono passati un olimpionico, un giocatore scelto dai New York Yankees e generazioni di appassionati. Nel 2027 il baseball matinese compie <strong>50 anni</strong>.</p>
+      <a class="btn btn--navy" href="storia.html">Scopri la storia</a>
+    </div>
+    <div class="leaders reveal-stagger">
+      <div class="leader"><div class="lbl">Anno zero</div><div class="stat" data-count="1977">0</div><div class="who">Nasce il baseball a Matino</div></div>
+      <div class="leader"><div class="lbl">European Cup</div><div class="stat" data-count="2009">0</div><div class="who">Ospitata al “Delle Castelle”</div></div>
+      <div class="leader"><div class="lbl">Anniversario</div><div class="stat" data-count="50">0</div><div class="who">Anni di baseball nel 2027</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container reveal" id="sg-strip"></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container reveal">
+    <div class="cta"><img class="ball-deco" src="assets/img/ball.svg" alt="">
+      <div><h2>Vuoi giocare con noi?</h2><p>Ex giocatori, principianti, ragazzi e genitori: c’è un posto sul diamante per tutti.</p></div>
+      <a class="btn" href="contatti.html">Contattaci</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="data/config.js"></script>
+<script src="data/news.js"></script>
+<script src="data/giocatori.js"></script>
+<script src="data/stagioni.js"></script>
+<script src="data/media.js"></script>
+<script src="data/sponsor.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

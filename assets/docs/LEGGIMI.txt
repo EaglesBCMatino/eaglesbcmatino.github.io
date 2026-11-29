@@ -1,0 +1,1 @@
+Carica qui i PDF del safeguarding (es. modello-organizzativo.pdf, codice-di-condotta.pdf) e indica il percorso in data/config.js.
