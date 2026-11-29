@@ -10,7 +10,7 @@
    ========================================================= */
 window.EAGLES_NEWS = [
   {
-    id: "prova-notifiche-3",
+    id: "prova-notifiche-4",
     titolo: "Prova notifiche Eagles",
     data: "2026-11-29",
     categoria: "Società",
