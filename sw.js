@@ -7,7 +7,7 @@
    Se cambi molto la grafica e vuoi forzare l'aggiornamento per tutti,
    aumenta il numero di VERSIONE qui sotto.
    ========================================================= */
-var VERSIONE = "eagles-v14";
+var VERSIONE = "eagles-v15";
 
 /* Notifiche push (OneSignal): il codice di OneSignal vive dentro questo stesso
    service worker. Se la rete non c'è al momento dell'installazione, l'app
@@ -53,7 +53,8 @@ self.addEventListener("fetch", function (e) {
   var font = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!stessoSito && !font) return;           // mappe, YouTube, Formspree: sempre dalla rete
 
-  var paginaOdati = req.mode === "navigate" || /\.html$/.test(url.pathname) || /\/data\//.test(url.pathname);
+  // pagine, dati, CSS e JS: sempre la versione più recente (copia salvata solo se offline)
+  var paginaOdati = req.mode === "navigate" || /\.(html|js|css|webmanifest)$/.test(url.pathname) || /\/data\//.test(url.pathname) || url.pathname.endsWith("/");
 
   if (paginaOdati) {
     // prima la rete, poi la copia salvata
