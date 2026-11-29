@@ -1211,10 +1211,12 @@
 
   function initApp() {
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      // con il "Play ball" in corso si aspetta: il primo download per l'offline non deve rubare fluidit\u00e0
+      setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); },
+        document.documentElement.classList.contains("show-loader") ? 2400 : 0);
     }
     var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-    if (standalone) { initPush(); initExitGuard(); return; }       // già aperto come app: solo qui le notifiche
+    if (standalone) { setTimeout(initPush, document.documentElement.classList.contains("show-loader") ? 2600 : 0); initExitGuard(); return; }       // già aperto come app: solo qui le notifiche
     var ua = navigator.userAgent;
     var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var mobile = window.matchMedia && matchMedia("(max-width: 900px), (pointer: coarse)").matches;
