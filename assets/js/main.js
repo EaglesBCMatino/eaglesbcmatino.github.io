@@ -543,6 +543,16 @@
     var box = $("#article");
     if (!n) { $("#art-title").textContent = "Articolo non trovato"; box.innerHTML = '<p class="empty">L’articolo che cerchi non esiste più. <a href="news.html">Torna alle news</a>.</p>'; return; }
     document.title = n.titolo + " – Eagles B.C. Matino";
+    // aperto come articolo.html?id=...: se esiste la pagina dedicata, l'indirizzo diventa
+    // articoli/<id> (quello giusto da condividere), senza ricaricare la pagina
+    if (!document.body.getAttribute("data-id") && !fromPath && /^[a-z0-9-]+$/i.test(id) && /^https?:$/.test(location.protocol)) {
+      var dedicated = new URL(articleHref(n), document.baseURI);
+      fetch(dedicated.href, { method: "HEAD", cache: "no-cache" }).then(function (r) {
+        if (!r.ok) return;
+        var clean = PRETTY ? dedicated.pathname.replace(/\.html$/, "") : dedicated.pathname;
+        try { history.replaceState(history.state, "", clean + location.hash); } catch (e) {}
+      }).catch(function () {});
+    }
     $("#art-title").textContent = n.titolo;
     $("#art-meta").innerHTML = '<span class="tag">' + esc(n.categoria) + "</span> " + fmtDate(n.data) + (n.autore ? " · " + esc(n.autore) : "");
     var cover = n.immagine ? '<div class="news-cover"><img src="' + esc(n.immagine) + '" alt=""></div>' : '<div class="news-cover"><div class="cover-auto"><img class="ball" src="' + BALL + '" alt=""><strong>' + esc(n.categoria) + "</strong></div></div>";
