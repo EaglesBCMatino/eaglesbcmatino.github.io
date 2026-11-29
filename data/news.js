@@ -8,6 +8,18 @@
      viene mostrata una copertina grafica automatica
    - testo: paragrafi separati da una riga vuota. **grassetto** funziona.
    ========================================================= */
+  {
+    id: "prova-notifiche",
+    titolo: "Prova notifiche Eagles",
+    data: "2026-11-29",
+    categoria: "Società",
+    autore: "Redazione Eagles",
+    immagine: "",
+    sommario: "Articolo di prova per verificare le notifiche dell'app.",
+    testo: `Questo è un articolo di prova per verificare che le notifiche funzionino.
+
+Verrà cancellato a breve.`
+  },
 window.EAGLES_NEWS = [
   {
     id: "nascono-gli-eagles",
