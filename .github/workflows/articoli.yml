@@ -1,0 +1,43 @@
+# Crea in automatico una pagina per ogni articolo (cartella articoli/),
+# così chi condivide una news vede il titolo vero nell'anteprima.
+# Parte da solo quando cambia data/news.js (o la pagina articolo.html).
+name: Pagine articoli
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/news.js"
+      - "articolo.html"
+  workflow_dispatch:      # si può anche avviare a mano dalla scheda Actions
+
+permissions:
+  contents: write
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Genera le pagine degli articoli
+        env:
+          REPO: ${{ github.repository }}
+          SITO_URL: ${{ vars.SITO_URL }}
+        run: node .github/scripts/articoli.mjs
+
+      - name: Salva le pagine nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A articoli
+          if git diff --cached --quiet; then
+            echo "Nessuna pagina da aggiornare."
+          else
+            git commit -m "Pagine articoli aggiornate"
+            git push
+          fi
