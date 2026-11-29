@@ -484,7 +484,33 @@
      ========================================================= */
   var pages = {};
 
+  /* dati strutturati per Google: chi siamo, dove giochiamo e i profili social (presi da config.js) */
+  function initSchema() {
+    if (PAGE !== "home" || document.getElementById("schema-org")) return;
+    var base = location.protocol === "file:" ? "https://eaglesbcmatino.github.io/" : location.origin + "/";
+    var s = CFG.social || {}, c = CFG.contatti || {};
+    var org = {
+      "@context": "https://schema.org",
+      "@type": "SportsOrganization",
+      name: CFG.societa || "A.S.D. Eagles B.C. Matino",
+      alternateName: ["Eagles Matino", "Eagles B.C. Matino", "Baseball Matino"],
+      sport: "Baseball",
+      url: base,
+      logo: base + "assets/img/logo.png",
+      foundingDate: "1977",
+      email: (CFG.contatti && CFG.contatti.email) || undefined,
+      address: { "@type": "PostalAddress", addressLocality: "Matino", addressRegion: "LE", postalCode: "73046", addressCountry: "IT" },
+      location: c.lat ? { "@type": "SportsActivityLocation", name: c.mappaNome || "Campo da baseball Delle Castelle", geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon } } : undefined,
+      sameAs: Object.keys(s).map(function (k) { return s[k]; }).filter(Boolean)
+    };
+    var el = document.createElement("script");
+    el.type = "application/ld+json"; el.id = "schema-org";
+    el.textContent = JSON.stringify(org);
+    document.head.appendChild(el);
+  }
+
   pages.home = function () {
+    initSchema();
     var g = $("#next-game"); if (g) g.innerHTML = scoreboardHTML(nextGame()); initCountdown();
     var l = $("#leaders"); if (l) l.innerHTML = leadersHTML();
     countUp(document);
