@@ -739,13 +739,16 @@
         (socialsHTML() ? '<div class="info-item"><div class="ico">★</div><div><h4>Social</h4><div class="socials" style="margin-top:.4rem">' + socialsHTML().replace(/fill:#fff/g, "") + "</div></div></div>" : "");
     }
     var map = $("#map");
-    if (map && c.lat) {   // la mappa (OpenStreetMap) si carica solo al tocco: nessun dato inviato a terzi prima
-      var dLat = .004, dLon = .006;
-      var src = "https://www.openstreetmap.org/export/embed.html?bbox=" + (c.lon - dLon) + "%2C" + (c.lat - dLat) + "%2C" + (c.lon + dLon) + "%2C" + (c.lat + dLat) + "&layer=mapnik&marker=" + c.lat + "%2C" + c.lon;
-      map.innerHTML = '<button class="map-load"><img src="' + BALL + '" alt=""><strong>Mostra la mappa</strong><small>Viene caricata da OpenStreetMap (vedi informativa privacy)</small></button>';
+    // Google Maps: si carica solo al tocco (prima nessun dato inviato a Google)
+    var gq = encodeURIComponent(c.mappaNome || (c.lat + "," + c.lon));
+    var gOpen = "https://www.google.com/maps/search/?api=1&query=" + gq + (c.mappaPlaceId ? "&query_place_id=" + encodeURIComponent(c.mappaPlaceId) : "");
+    var gDir = "https://www.google.com/maps/dir/?api=1&destination=" + gq + (c.mappaPlaceId ? "&destination_place_id=" + encodeURIComponent(c.mappaPlaceId) : "");
+    if (map && (c.mappaNome || c.lat)) {
+      var src = "https://www.google.com/maps?q=" + gq + "&z=16&output=embed";
+      map.innerHTML = '<button class="map-load"><img src="' + BALL + '" alt=""><strong>Mostra la mappa</strong><small>Viene caricata da Google Maps (vedi informativa privacy)</small></button>';
       map.addEventListener("click", function (e) {
         if (!e.target.closest(".map-load")) return;
-        map.innerHTML = '<iframe title="Mappa del campo" src="' + src + '"></iframe>';
+        map.innerHTML = '<iframe title="Mappa del campo" src="' + src + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
       });
     }
     var staff = $("#staff");
@@ -792,7 +795,8 @@
       document.addEventListener("keydown", function esc1(ev) { if (ev.key === "Escape") { close(); document.removeEventListener("keydown", esc1); } });
     });
     var fa = $("#field-address");
-    if (fa) fa.innerHTML = "📍 " + esc(c.indirizzoCampo || "") + (c.lat ? ' · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + c.lat + "&mlon=" + c.lon + "#map=17/" + c.lat + "/" + c.lon + '">Apri in una nuova scheda</a>' : "");
+    if (fa) fa.innerHTML = "\ud83d\udccd " + esc(c.indirizzoCampo || "") + ' \u00b7 <a target="_blank" rel="noopener" href="' + gOpen + '">Apri in Google Maps</a>' +
+      '<br><a class="btn btn--navy map-go" target="_blank" rel="noopener" href="' + gDir + '">\ud83e\udded Portami al campo</a>';
   };
 
 
