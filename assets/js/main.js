@@ -938,12 +938,27 @@
     ["statistiche", "📊", "Statistiche aggiornate"],
     ["foto", "📸", "Nuove foto e video"]
   ];
+  var BELL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg><i></i>';
   function initPush() {
-    if (!CFG.onesignalAppId) return;
+    if (!CFG.onesignalAppId) { console.warn("[Eagles] Notifiche: onesignalAppId vuoto in data/config.js"); return; }
+    var header = $(".site-header .container"); if (!header) return;
+    // la campanella compare SUBITO; se OneSignal non parte, toccandola si legge il motivo
+    var bell = document.createElement("button");
+    bell.className = "bell loading"; bell.setAttribute("aria-label", "Notifiche"); bell.innerHTML = BELL_SVG;
+    header.insertBefore(bell, $(".menu-btn", header));
+    var failed = null;
+    function fail(msg) {
+      if (failed) return; failed = msg;
+      console.error("[Eagles] Notifiche non disponibili:", msg);
+      bell.classList.remove("loading"); bell.classList.add("err");
+      bell.onclick = function () { pushInfo("Notifiche non disponibili", msg); };
+    }
+    var timer = setTimeout(function () { fail("OneSignal non risponde. Controlla la connessione, chiudi e riapri l’app."); }, 15000);
     var scope = new URL("./", location.href).pathname;
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     var sc = document.createElement("script");
     sc.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer = true;
+    sc.onerror = function () { clearTimeout(timer); fail("Impossibile caricare OneSignal: connessione assente o bloccata da un blocco pubblicità/VPN."); };
     document.head.appendChild(sc);
     window.OneSignalDeferred.push(function (OneSignal) {
       return OneSignal.init({
@@ -951,18 +966,31 @@
         serviceWorkerPath: "sw.js",              // stesso service worker dell'app
         serviceWorkerParam: { scope: scope },
         allowLocalhostAsSecureOrigin: true
-      }).then(function () { pushReady(OneSignal); });
+      }).then(function () {
+        clearTimeout(timer); if (failed) return;
+        if (!OneSignal.Notifications.isPushSupported()) {
+          fail("Questo browser non supporta le notifiche. Su iPhone servono iOS 16.4 o successivo e l’app aperta dall’icona sulla schermata Home.");
+          return;
+        }
+        bell.classList.remove("loading");
+        pushReady(OneSignal, bell);
+      }).catch(function (e) {
+        clearTimeout(timer);
+        var m = (e && e.message) || String(e);
+        fail(/can only be used on|origin|site url/i.test(m)
+          ? "L’indirizzo del sito non corrisponde al “Site URL” impostato su OneSignal (" + location.origin + "). Correggilo in OneSignal → Settings → Push → Web."
+          : "Errore di OneSignal: " + m);
+      });
     });
   }
+  function pushInfo(title, text) {
+    var m = document.createElement("div"); m.className = "install-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = '<div class="install-modal__box"><button class="install-modal__x" aria-label="Chiudi">×</button><h3>' + esc(title) + "</h3><p>" + esc(text) + "</p></div>";
+    document.body.appendChild(m); requestAnimationFrame(function () { m.classList.add("open"); });
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.closest(".install-modal__x")) { m.classList.remove("open"); setTimeout(function () { m.remove(); }, 300); } });
+  }
 
-  function pushReady(OneSignal) {
-    if (!OneSignal.Notifications.isPushSupported()) return;
-    var header = $(".site-header .container"); if (!header) return;
-    var bell = document.createElement("button");
-    bell.className = "bell"; bell.setAttribute("aria-label", "Notifiche");
-    bell.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg><i></i>';
-    header.insertBefore(bell, $(".menu-btn", header));
-
+  function pushReady(OneSignal, bell) {
     function isOn() { try { return OneSignal.User.PushSubscription.optedIn === true; } catch (e) { return false; } }
     function denied() { try { return typeof Notification !== "undefined" && Notification.permission === "denied"; } catch (e) { return false; } }
     function prefs() {
