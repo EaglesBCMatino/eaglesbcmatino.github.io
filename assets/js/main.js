@@ -516,9 +516,23 @@
     draw();
   };
 
-  pages.articolo = function () {
+  pages.articolo = function (retried) {
     var id = new URLSearchParams(location.search).get("id");
     var i = NEWS.findIndex(function (n) { return n.id === id; }), n = NEWS[i];
+    // articolo appena pubblicato ma il telefono aveva una copia vecchia delle news:
+    // riscarica news.js una volta, ignorando le copie salvate, e riprova
+    if (!n && id && !retried) {
+      $("#art-title").textContent = "Caricamento\u2026";
+      var sc = document.createElement("script");
+      sc.src = "data/news.js?v=" + Date.now();
+      sc.onload = function () {
+        NEWS = (window.EAGLES_NEWS || []).slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; });
+        pages.articolo(true);
+      };
+      sc.onerror = function () { pages.articolo(true); };
+      document.body.appendChild(sc);
+      return;
+    }
     var box = $("#article");
     if (!n) { $("#art-title").textContent = "Articolo non trovato"; box.innerHTML = '<p class="empty">L’articolo che cerchi non esiste più. <a href="news.html">Torna alle news</a>.</p>'; return; }
     document.title = n.titolo + " – Eagles B.C. Matino";
