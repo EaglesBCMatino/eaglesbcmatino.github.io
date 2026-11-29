@@ -1024,3 +1024,4 @@ table.stats.legal__table td:first-child { position: static; white-space: normal;
   .menu-open .nav > a, .menu-open .nav-group { transform: none; }
   body.menu-open { overflow: hidden; }          /* la pagina sotto non scorre mentre il menu è aperto */
 }
+.map-go { margin-top: .9rem; }
