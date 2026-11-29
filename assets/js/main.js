@@ -305,11 +305,16 @@
   }
 
   /* ---------- componenti riutilizzati ---------- */
+  // ogni articolo ha la sua pagina articoli/<id>.html (creata da GitHub Actions)
+  // con il titolo vero: serve per le anteprime quando si condivide il link
+  function articleHref(n) {
+    return /^[a-z0-9-]+$/i.test(n.id || "") ? "articoli/" + n.id + ".html" : "articolo.html?id=" + encodeURIComponent(n.id);
+  }
   function newsCard(n) {
     var cover = n.immagine
       ? '<img src="' + esc(n.immagine) + '" alt="" loading="lazy">'
       : '<div class="cover-auto"><img class="ball" src="' + BALL + '" alt=""><strong>' + esc(n.categoria || "News") + "</strong></div>";
-    return '<a class="news-card" href="articolo.html?id=' + encodeURIComponent(n.id) + '">' +
+    return '<a class="news-card" href="' + esc(articleHref(n)) + '">' +
       '<div class="news-cover">' + cover + "</div>" +
       '<div class="news-body"><div class="news-meta"><span class="tag">' + esc(n.categoria) + "</span><span>" + fmtDate(n.data) + "</span></div>" +
       "<h3>" + esc(n.titolo) + "</h3><p>" + esc(n.sommario) + '</p><span class="link-more">Leggi <span>→</span></span></div></a>';
@@ -517,7 +522,9 @@
   };
 
   pages.articolo = function (retried) {
-    var id = new URLSearchParams(location.search).get("id");
+    // l'id si prende (in ordine) dalla pagina, dall'indirizzo /articoli/<id> o da ?id=<id>
+    var fromPath = /\/articoli\/([\w-]+?)(?:\.html)?\/?$/.exec(location.pathname);
+    var id = document.body.getAttribute("data-id") || (fromPath && fromPath[1]) || new URLSearchParams(location.search).get("id");
     var i = NEWS.findIndex(function (n) { return n.id === id; }), n = NEWS[i];
     // articolo appena pubblicato ma il telefono aveva una copia vecchia delle news:
     // riscarica news.js una volta, ignorando le copie salvate, e riprova
@@ -539,13 +546,16 @@
     $("#art-title").textContent = n.titolo;
     $("#art-meta").innerHTML = '<span class="tag">' + esc(n.categoria) + "</span> " + fmtDate(n.data) + (n.autore ? " · " + esc(n.autore) : "");
     var cover = n.immagine ? '<div class="news-cover"><img src="' + esc(n.immagine) + '" alt=""></div>' : '<div class="news-cover"><div class="cover-auto"><img class="ball" src="' + BALL + '" alt=""><strong>' + esc(n.categoria) + "</strong></div></div>";
-    var url = location.href, prev = NEWS[i + 1], next = NEWS[i - 1];
+    // link da condividere: sempre la pagina dell'articolo con il titolo vero
+    var url = new URL(articleHref(n), document.baseURI).href;
+    if (PRETTY) url = url.replace(/\.html(?=$|[?#])/, "");
+    var prev = NEWS[i + 1], next = NEWS[i - 1];
     box.innerHTML = cover + '<div class="article-body">' + rich(n.testo) + "</div>" +
       '<div class="share"><a class="btn btn--navy" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(n.titolo + " " + url) + '">Condividi su WhatsApp</a>' +
       '<a class="btn btn--navy" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '">Facebook</a>' +
       '<button class="btn" id="copy-link">Copia link</button></div>' +
-      '<div class="section-title">' + (prev ? '<a class="link-more" href="articolo.html?id=' + encodeURIComponent(prev.id) + '">← ' + esc(prev.titolo) + "</a>" : "<span></span>") +
-      (next ? '<a class="link-more" href="articolo.html?id=' + encodeURIComponent(next.id) + '">' + esc(next.titolo) + " <span>→</span></a>" : "") + "</div>";
+      '<div class="section-title">' + (prev ? '<a class="link-more" href="' + esc(articleHref(prev)) + '">← ' + esc(prev.titolo) + "</a>" : "<span></span>") +
+      (next ? '<a class="link-more" href="' + esc(articleHref(next)) + '">' + esc(next.titolo) + " <span>→</span></a>" : "") + "</div>";
     var c = $("#copy-link");
     if (c) c.addEventListener("click", function () {
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { c.textContent = "Copiato!"; }, function () { c.textContent = url; });
@@ -1154,7 +1164,7 @@
   var PRETTY = /\.github\.io$/i.test(location.hostname) ||
     (!!CFG.dominio && location.hostname.replace(/^www\./, "") === String(CFG.dominio).replace(/^www\./, ""));
   function prettyHref(h) {
-    var m = /^(?:\.\/)?([\w-]+)\.html([?#].*)?$/.exec(h || "");
+    var m = /^(?:\.\/)?([\w-]+(?:\/[\w-]+)*)\.html([?#].*)?$/.exec(h || "");
     if (!m) return h;
     return (m[1] === "index" ? "./" : m[1]) + (m[2] || "");
   }
