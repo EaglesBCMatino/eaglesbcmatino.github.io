@@ -8,8 +8,9 @@
      viene mostrata una copertina grafica automatica
    - testo: paragrafi separati da una riga vuota. **grassetto** funziona.
    ========================================================= */
+window.EAGLES_NEWS = [
   {
-    id: "prova-notifiche-2",
+    id: "prova-notifiche-3",
     titolo: "Prova notifiche Eagles",
     data: "2026-11-29",
     categoria: "Società",
@@ -20,7 +21,6 @@
 
 Verrà cancellato a breve.`
   },
-window.EAGLES_NEWS = [
   {
     id: "nascono-gli-eagles",
     titolo: "Nascono gli Eagles: il baseball a Matino riparte",
