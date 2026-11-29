@@ -9,6 +9,18 @@
    - testo: paragrafi separati da una riga vuota. **grassetto** funziona.
    ========================================================= */
 window.EAGLES_NEWS = [
+   {
+    id: "prova-notifiche-6",
+    titolo: "Prova notifiche Eagles",
+    data: "2026-11-29",
+    categoria: "Società",
+    autore: "Redazione Eagles",
+    immagine: "",
+    sommario: "Articolo di prova per verificare le notifiche dell'app.",
+    testo: `Questo è un articolo di prova per verificare che le notifiche funzionino.
+
+Verrà cancellato a breve.`
+  },
   {
     id: "prova-notifiche-5",
     titolo: "Prova notifiche Eagles",
