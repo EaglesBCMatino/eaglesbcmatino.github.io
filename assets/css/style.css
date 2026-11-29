@@ -1004,3 +1004,23 @@ table.stats.legal__table td:first-child { position: static; white-space: normal;
 @keyframes bell-wait { 50% { opacity: .9; } }
 .bell.loading i { display: none; }
 .bell.err i { background: #ff9f1a; }
+
+/* ---------- menu mobile: animazione fluida ----------
+   Prima il menu si apriva con un "cerchio" (clip-path), che il telefono deve
+   ridisegnare a ogni fotogramma e quindi scattava. Ora usa solo opacità e
+   spostamento, che la scheda grafica gestisce senza sforzo. */
+@media (max-width: 900px) {
+  .nav {
+    clip-path: none !important;
+    opacity: 0; visibility: hidden; transform: translate3d(0, -12px, 0);
+    transition: opacity .28s ease, transform .35s var(--ease), visibility 0s linear .35s;
+    will-change: opacity, transform;
+  }
+  .menu-open .nav {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity .28s ease, transform .35s var(--ease), visibility 0s;
+  }
+  .nav > a, .nav-group { transform: translate3d(0, 10px, 0); transition: opacity .25s ease, transform .3s var(--ease); }
+  .menu-open .nav > a, .menu-open .nav-group { transform: none; }
+  body.menu-open { overflow: hidden; }          /* la pagina sotto non scorre mentre il menu è aperto */
+}
