@@ -16,6 +16,8 @@
   function tierOf(sp) { return ["main", "gold", "partner"].indexOf(sp.livello) > -1 ? sp.livello : "partner"; }
   var MAIN_SPONSORS = SPONSORS.filter(function (x) { return tierOf(x) === "main"; });
   var MEDIA = window.EAGLES_MEDIA || { album: [], video: [] };
+  // staff (manager, coach): hanno la figurina ma non entrano in statistiche e leader
+  var ATHLETES = PLAYERS.filter(function (p) { return !p.staff; });
   var GREG = [];                      // registro di tutte le partite (per tabellino e .ics)
   function byDate(a, b) {   // le partite senza data ("da definire") vanno in fondo
     if (!a.data !== !b.data) return a.data ? -1 : 1;
@@ -314,9 +316,9 @@
   }
 
   function leadersHTML() {
-    var bats = PLAYERS.map(function (p) { return { p: p, s: bat(p) }; });
+    var bats = ATHLETES.map(function (p) { return { p: p, s: bat(p) }; });
     var qual = bats.filter(function (x) { return x.s.AB >= 10; });
-    var pits = PLAYERS.map(function (p) { return { p: p, s: pit(p) }; }).filter(function (x) { return x.s && ipToOuts(x.s.IP) >= 15; });
+    var pits = ATHLETES.map(function (p) { return { p: p, s: pit(p) }; }).filter(function (x) { return x.s && ipToOuts(x.s.IP) >= 15; });
     function best(list, key, low) { return list.slice().sort(function (a, b) { return low ? a.s[key] - b.s[key] : b.s[key] - a.s[key]; })[0]; }
     var items = [
       ["AVG", "Media battuta", best(qual, "AVG"), 3, true],
@@ -553,10 +555,12 @@
 
   pages.squadra = function () {
     var grid = $("#roster"), filters = $("#roster-filters");
-    var roles = ["Tutti", "Lanciatore", "Ricevitore", "Interno", "Esterno"], cur = "Tutti";
+    var roles = ["Tutti", "Lanciatore", "Ricevitore", "Interno", "Esterno"].concat(PLAYERS.some(function (p) { return p.staff; }) ? ["Staff"] : []), cur = "Tutti";
     function card(p) {
       var b = bat(p), l = pit(p);
-      var rows = l
+      var rows = p.staff
+        ? [["Ruolo", esc(p.ruolo || "Staff")], ["Stagione", esc(CFG.stagione)]]
+        : l
         ? [["ERA", l.ERA.toFixed(2)], ["W-L", l.W + "-" + l.L], ["IP", l.IP], ["SO", l.SO], ["WHIP", l.WHIP.toFixed(2)], ["AVG", fmt3(b.AVG)]]
         : [["AVG", fmt3(b.AVG)], ["OBP", fmt3(b.OBP)], ["HR", b.HR], ["RBI", b.RBI], ["H", b.H], ["SB", b.SB]];
       var photo = p.foto ? '<img class="ph" src="' + esc(p.foto) + '" alt="' + esc(p.nome) + '" loading="lazy">' : '<span class="bignum">' + (hasNum(p) ? esc(p.numero) : "") + "</span>";
@@ -568,7 +572,7 @@
         '<div class="flip-hint">Stagione ' + esc(CFG.stagione) + "</div></div></div></div></button>";
     }
     function draw() {
-      var list = PLAYERS.filter(function (p) { return cur === "Tutti" || p.ruolo === cur; }).sort(byNumber);
+      var list = PLAYERS.filter(function (p) { return cur === "Tutti" || (cur === "Staff" ? p.staff : !p.staff && p.ruolo === cur); }).sort(byNumber);
       grid.classList.remove("visible"); grid.innerHTML = list.map(card).join("") || '<p class="empty">Nessun giocatore in questo ruolo.</p>';
       requestAnimationFrame(function () { grid.classList.add("visible"); });
     }
@@ -587,7 +591,7 @@
     var PCOLS = [["Lanciatore", "nome"], ["G"], ["IP"], ["W"], ["L"], ["SV"], ["H"], ["ER"], ["BB"], ["SO"], ["ERA", 0, 2], ["WHIP", 0, 2]];
     var tabs = $("#stat-tabs"), wrap = $("#stat-table"), mode = "bat", sortKey = "AVG", asc = false;
     function rowsFor() {
-      return PLAYERS.map(function (p) { var s = mode === "bat" ? bat(p) : pit(p); if (!s) return null; s.nome = numTag(p) + p.nome; return s; }).filter(Boolean);
+      return ATHLETES.map(function (p) { var s = mode === "bat" ? bat(p) : pit(p); if (!s) return null; s.nome = numTag(p) + p.nome; return s; }).filter(Boolean);
     }
     function drawTable() {
       var cols = mode === "bat" ? BCOLS : PCOLS, rows = rowsFor();
