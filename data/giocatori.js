@@ -7,6 +7,7 @@
    - posizione: sigla (P, C, 1B, 2B, 3B, SS, LF, CF, RF, DH)
    - batte / lancia: "D" destro, "S" sinistro, "E" entrambi
    - foto: facoltativa, es. "assets/img/giocatori/12.jpg"
+   - staff: true per manager e allenatori (figurina sì, statistiche no)
    - battuta: statistiche offensive (G partite, AB turni, H valide, 2B, 3B,
      HR fuoricampo, R punti, RBI punti battuti a casa, BB basi ball,
      SO strikeout, SB basi rubate). La media (AVG) e l'OBP si calcolano da sole.
@@ -19,7 +20,7 @@ window.EAGLES_GIOCATORI = [
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 6, nome: "Corsano Dario Salvatore", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: null, nome: "Scarlino Matteo", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
+  { numero: 13, nome: "Scarlino Matteo", ruolo: "Interno", posizione: "SS", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 8, nome: "Scarlino Federico", ruolo: "Ricevitore", posizione: "C", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
@@ -34,7 +35,7 @@ window.EAGLES_GIOCATORI = [
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 66, nome: "Strummiello Francesco", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: null, nome: "Strummiello Simone", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 3, nome: "Strummiello Simone", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 95, nome: "Raia Francesco", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
@@ -42,12 +43,13 @@ window.EAGLES_GIOCATORI = [
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: null, nome: "Nuzzaci Gianluca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: null, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 0, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: null, nome: "Musio Gabriele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 27, nome: "De Marco Armando", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 23, nome: "Marsano Alessio", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
-    battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } }
+    battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
+  { numero: 77, nome: "Giuri Cosimo", ruolo: "Manager", posizione: "MGR", staff: true, foto: "" }
 ];
