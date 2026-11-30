@@ -7,7 +7,7 @@
    Se cambi molto la grafica e vuoi forzare l'aggiornamento per tutti,
    aumenta il numero di VERSIONE qui sotto.
    ========================================================= */
-var VERSIONE = "eagles-v22";
+var VERSIONE = "eagles-v23";
 
 /* Notifiche push (OneSignal): il codice di OneSignal vive dentro questo stesso
    service worker. Se la rete non c'è al momento dell'installazione, l'app
@@ -18,7 +18,7 @@ var PRECARICA = [
   "./", "index.html", "news.html", "articolo.html", "squadra.html", "calendario.html", "stagioni.html",
   "media.html", "storia.html", "contatti.html", "sponsor.html", "safeguarding.html", "privacy.html", "404.html",
   "assets/css/fonts.css", "assets/css/style.css", "assets/js/main.js", "assets/img/logo.png", "assets/img/logo-240.png",
-  "assets/img/ball.svg", "assets/img/favicon.png", "assets/img/icon-192.png",
+  "assets/img/ball.svg", "assets/img/favicon.png", "assets/img/favicon-96.png", "assets/img/icon-192.png",
   "assets/fonts/Graduate-Regular.woff", "assets/fonts/Barlow-Regular.woff", "assets/fonts/Barlow-Medium.woff", "assets/fonts/Barlow-SemiBold.woff",
   "assets/fonts/BarlowCondensed-Medium.woff", "assets/fonts/BarlowCondensed-SemiBold.woff", "assets/fonts/BarlowCondensed-Bold.woff",
   "data/config.js", "data/news.js", "data/giocatori.js", "data/stagioni.js", "data/media.js", "data/sponsor.js"
