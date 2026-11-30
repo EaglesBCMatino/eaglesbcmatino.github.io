@@ -134,6 +134,7 @@
           '<button class="nav-parent' + (isActive(l) ? " active" : "") + '" aria-expanded="false" aria-controls="sub-' + i + '">' + esc(l.label) + ' <i aria-hidden="true"></i></button>' +
           '<div class="subnav" id="sub-' + i + '">' + l.sub.map(function (x) { return navLink(x, "sub-link"); }).join("") + "</div></div>";
       }).join("") +
+      '<button class="install-link nav-install" hidden><span aria-hidden="true">\ud83d\udcf2</span> Installa l\u2019app</button>' +
       "</nav></div></header>";
   }
   var ICONS = {
@@ -180,8 +181,7 @@
       (c.email ? '<li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></li>" : "") +
       (c.telefono ? '<li><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></li>" : "") +
       "<li>" + esc(c.indirizzoCampo) + "</li>" +
-      '<li><a class="footer-sg" href="safeguarding.html">\ud83d\udee1 Safeguarding e tutela dei tesserati</a></li>' +
-      '<li><button class="install-link" hidden>\ud83d\udcf2 Installa l\u2019app sul telefono</button></li></ul></div>' +
+      '<li><a class="footer-sg" href="safeguarding.html">\ud83d\udee1 Safeguarding e tutela dei tesserati</a></li></ul></div>' +
       '</div><div class="copy"><span>© ' + new Date().getFullYear() + " " + esc(CFG.societa) + (CFG.sedeLegale ? " · " + esc(CFG.sedeLegale) : "") + (CFG.codiceFiscale ? " · C.F. " + esc(CFG.codiceFiscale) : "") +
       '</span><span><a href="privacy.html">Privacy e cookie</a> · Affiliata FIBS</span></div></div></footer>' +
       '<button class="to-top" aria-label="Torna su"><img src="' + BALL + '" alt=""></button>';
@@ -1228,6 +1228,20 @@
         deferred.prompt();
         deferred.userChoice.then(function () { deferred = null; hideBar(); });
       } else if (isIOS) iosHelp();
+      else androidHelp();
+    }
+    // quando il browser non offre il pulsante automatico (es. app gi\u00e0 installata, Samsung Internet, Firefox)
+    function androidHelp() {
+      var m = document.createElement("div"); m.className = "install-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+      m.innerHTML = '<div class="install-modal__box"><button class="install-modal__x" aria-label="Chiudi">\u00d7</button>' +
+        '<img src="assets/img/icon-192.png" alt=""><h3>Installa l\u2019app Eagles</h3><ol>' +
+        '<li>Apri il menu del browser: i <b>tre puntini \u22ee</b> in alto a destra (su Samsung Internet le <b>tre lineette</b> in basso)</li>' +
+        '<li>Scegli <b>\u201cInstalla app\u201d</b> oppure <b>\u201cAggiungi a schermata Home\u201d</b></li>' +
+        '<li>Conferma: l\u2019icona degli Eagles comparir\u00e0 tra le tue app</li></ol>' +
+        '<small>Se vedi \u201cApri nell\u2019app\u201d, \u00e8 gi\u00e0 installata: cercala tra le app.</small></div>';
+      document.body.appendChild(m);
+      requestAnimationFrame(function () { m.classList.add("open"); });
+      m.addEventListener("click", function (e) { if (e.target === m || e.target.closest(".install-modal__x")) { m.classList.remove("open"); setTimeout(function () { m.remove(); }, 300); } });
     }
     function iosHelp() {
       var m = document.createElement("div"); m.className = "install-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
@@ -1262,6 +1276,7 @@
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; showOptions(); });
     window.addEventListener("appinstalled", function () { hideBar(); links.forEach(function (l) { l.hidden = true; }); });
     if (isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua)) showOptions();
+    else if (mobile) links.forEach(function (l) { l.hidden = false; });   // nel menu c'\u00e8 sempre, con le istruzioni se serve
   }
 
   /* ---------- URL SENZA ".html" ----------
