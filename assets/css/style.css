@@ -1044,3 +1044,4 @@ table.stats.legal__table td:first-child { position: static; white-space: normal;
   body.menu-open { overflow: hidden; }          /* la pagina sotto non scorre mentre il menu è aperto */
 }
 .map-go { margin-top: .9rem; }
+.copy .credits { display: inline-block; margin-top: .25rem; opacity: .75; font-size: .85em; }
