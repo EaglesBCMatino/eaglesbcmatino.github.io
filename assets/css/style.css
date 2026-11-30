@@ -887,6 +887,16 @@ a.hero-sponsor__logo:hover { transform: translateY(-3px) rotate(-1deg); }
    ========================================================= */
 .install-link { background: none; border: 0; padding: 0; color: var(--gold); font: inherit; cursor: pointer; text-align: left; }
 .install-link:hover { text-decoration: underline; }
+.nav-install { display: none; }
+@media (max-width: 900px) {
+  .nav-install:not([hidden]) {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.2rem; padding: .75rem 1.4rem; border-radius: 999px;
+    background: var(--gold); color: var(--navy-deep); font-family: var(--f-cond); font-weight: 700; font-size: 1.15rem;
+    letter-spacing: .06em; text-transform: uppercase; text-decoration: none !important;
+    opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity .25s ease .2s, transform .3s var(--ease) .2s;
+  }
+  .menu-open .nav-install:not([hidden]) { opacity: 1; transform: none; }
+}
 .install-bar {
   position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90;
   display: flex; align-items: center; gap: .8rem; padding: .7rem .8rem;
