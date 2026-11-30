@@ -59,7 +59,7 @@ window.EAGLES_CONFIG = {
        "in fase di adozione". */
   safeguarding: {
     responsabile: "Da nominare",
-    email: "",                                 // ← email del responsabile (lascia "" per non mostrarla)
+    email: "eaglesbcmatino@gmail.com",                                 // ← email del responsabile (lascia "" per non mostrarla)
     telefono: "",
     dataAdozione: "",                          // es. "2027-01-15"
     modello: "",
