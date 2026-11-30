@@ -183,7 +183,8 @@
       "<li>" + esc(c.indirizzoCampo) + "</li>" +
       '<li><a class="footer-sg" href="safeguarding.html">\ud83d\udee1 Safeguarding e tutela dei tesserati</a></li></ul></div>' +
       '</div><div class="copy"><span>© ' + new Date().getFullYear() + " " + esc(CFG.societa) + (CFG.codiceFiscale ? " · C.F. " + esc(CFG.codiceFiscale) : "") +
-      '</span><span><a href="privacy.html">Privacy e cookie</a> · Affiliata FIBS · Sito sviluppato da Francesco Giuri</span></div></div></footer>' +
+      '<br><small class="credits">Sito sviluppato da Francesco Giuri</small>' +
+      '</span><span><a href="privacy.html">Privacy e cookie</a> · Affiliata FIBS</span></div></div></footer>' +
       '<button class="to-top" aria-label="Torna su"><img src="' + BALL + '" alt=""></button>';
   }
 
