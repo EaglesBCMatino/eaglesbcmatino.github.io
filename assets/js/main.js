@@ -182,7 +182,7 @@
       (c.telefono ? '<li><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></li>" : "") +
       "<li>" + esc(c.indirizzoCampo) + "</li>" +
       '<li><a class="footer-sg" href="safeguarding.html">\ud83d\udee1 Safeguarding e tutela dei tesserati</a></li></ul></div>' +
-      '</div><div class="copy"><span>© ' + new Date().getFullYear() + " " + esc(CFG.societa) + (CFG.sedeLegale ? " · " + esc(CFG.sedeLegale) : "") + (CFG.codiceFiscale ? " · C.F. " + esc(CFG.codiceFiscale) : "") +
+      '</div><div class="copy"><span>© ' + new Date().getFullYear() + " " + esc(CFG.societa) + (CFG.codiceFiscale ? " · C.F. " + esc(CFG.codiceFiscale) : "") +
       '</span><span><a href="privacy.html">Privacy e cookie</a> · Affiliata FIBS</span></div></div></footer>' +
       '<button class="to-top" aria-label="Torna su"><img src="' + BALL + '" alt=""></button>';
   }
