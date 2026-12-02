@@ -52,4 +52,5 @@ window.EAGLES_GIOCATORI = [
   { numero: 23, nome: "Marsano Alessio", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 77, nome: "Giuri Cosimo", ruolo: "Manager", posizione: "MGR", staff: true, foto: "" }
+  { numero: "", nome: "Indino Michele", ruolo: "", posizione: "", staff: true, foto: "" }
 ];
