@@ -189,6 +189,17 @@
   }
 
   /* ---------- loader e transizioni ---------- */
+  /* app installata: continua lo splash di Android con il logo che brilla e "si apre" sul sito */
+  function initSplash() {
+    var root = document.documentElement;
+    if (!root.classList.contains("show-splash")) return;
+    var el = document.createElement("div"); el.className = "app-splash"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="app-splash__logo"><span class="app-splash__ring"></span><img src="assets/img/logo-tondo.png" alt=""><span class="app-splash__shine"></span></div>';
+    document.body.appendChild(el); document.body.classList.add("no-scroll");
+    setTimeout(function () { el.classList.add("out"); root.classList.remove("show-splash"); document.body.classList.remove("no-scroll"); }, 1250);
+    setTimeout(function () { el.remove(); }, 2000);
+  }
+
   function initLoader() {
     var root = document.documentElement, loader = $(".loader"), wipe = $(".wipe");
     try { sessionStorage.setItem("eagles-seen", "1"); } catch (e) {}
@@ -1214,10 +1225,10 @@
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       // con il "Play ball" in corso si aspetta: il primo download per l'offline non deve rubare fluidit\u00e0
       setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); },
-        document.documentElement.classList.contains("show-loader") ? 2400 : 0);
+        /show-(loader|splash)/.test(document.documentElement.className) ? 2400 : 0);
     }
     var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-    if (standalone) { setTimeout(initPush, document.documentElement.classList.contains("show-loader") ? 2600 : 0); initExitGuard(); return; }       // già aperto come app: solo qui le notifiche
+    if (standalone) { setTimeout(initPush, /show-(loader|splash)/.test(document.documentElement.className) ? 2600 : 0); initExitGuard(); return; }       // già aperto come app: solo qui le notifiche
     var ua = navigator.userAgent;
     var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var mobile = window.matchMedia && matchMedia("(max-width: 900px), (pointer: coarse)").matches;
@@ -1310,6 +1321,7 @@
   /* ---------- avvio ---------- */
   renderHeader();
   renderFooter();
+  initSplash();
   initLoader();
   initChrome();
   if (pages[PAGE]) pages[PAGE]();

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>(function(){var d=document.documentElement;try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!sessionStorage.getItem("eagles-seen"))d.classList.add("show-loader");else if(sessionStorage.getItem("eagles-wipe"))d.classList.add("show-wipe");}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var app=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(!sessionStorage.getItem("eagles-seen"))d.classList.add(app?"show-splash":"show-loader");else if(sessionStorage.getItem("eagles-wipe"))d.classList.add("show-wipe");}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Eagles B.C. Matino","alternateName":["A.S.D. Eagles B.C. Matino","Eagles Matino"],"url":"https://eaglesbcmatino.github.io/"}</script>
 </head>
 <body data-page="home">
