@@ -905,11 +905,17 @@
           }).join("") + "</div></div>";
       }).join("");
     }
+    function ytId(val) {   // accetta sia l'ID sia il link completo di YouTube
+      val = String(val || "").trim();
+      var m = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{6,20})/.exec(val);
+      if (m) return m[1];
+      return /^[A-Za-z0-9_-]{6,20}$/.test(val) ? val : "";
+    }
     function videoHTML() {
-      var v = MEDIA.video || [];
+      var v = (MEDIA.video || []).filter(function (x) { return ytId(x.youtube); });
       if (!v.length) return '<p class="empty">Nessun video per ora. Gli highlights delle partite arriveranno qui.</p>';
       return '<div class="videos">' + v.map(function (x) {
-        var id = esc(x.youtube);
+        var id = ytId(x.youtube);
         return '<div class="video"><button class="video__play" data-yt="' + id + '" aria-label="Guarda ' + esc(x.titolo) + '" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><img src="' + BALL + '" alt=""></button>' +
           "<h3>" + esc(x.titolo) + "</h3><span>" + (x.data ? fmtDate(x.data) : "") + "</span></div>";
       }).join("") + "</div>";
@@ -929,7 +935,19 @@
     // video: il player YouTube si carica solo al click (sito più leggero e niente cookie prima)
     box.addEventListener("click", function (e) {
       var v = e.target.closest("[data-yt]");
-      if (v) { v.outerHTML = '<iframe class="video__frame" src="https://www.youtube-nocookie.com/embed/' + v.getAttribute("data-yt") + '?autoplay=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
+      if (v) {
+        // l'ID di YouTube è solo lettere, numeri, - e _ (11 caratteri): tutto il resto viene scartato
+        var id = (v.getAttribute("data-yt") || "").trim();
+        if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+        var fr = document.createElement("iframe");
+        fr.className = "video__frame";
+        fr.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1";
+        fr.title = "Video";
+        fr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+        fr.allowFullscreen = true;
+        v.replaceWith(fr);
+        return;
+      }
       var t = e.target.closest(".thumb"); if (t) openBox(+t.getAttribute("data-i"));
     });
 
