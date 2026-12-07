@@ -58,7 +58,7 @@ window.EAGLES_CONFIG = {
        es. "assets/docs/modello-organizzativo.pdf". Se vuoti compare
        "in fase di adozione". */
   safeguarding: {
-    responsabile: "Da nominare",
+    responsabile: "Cinzia Coppola",
     email: "eaglesbcmatino@gmail.com",                                 // ← email del responsabile (lascia "" per non mostrarla)
     telefono: "",
     dataAdozione: "",                          // es. "2027-01-15"
