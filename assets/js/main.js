@@ -359,7 +359,7 @@
   }
 
   function scoreboardHTML(g) {
-    if (!g) return '<div class="scoreboard"><div class="sb-label">Prossima partita</div><p class="match-meta" style="margin:1.5rem 0">Il calendario sarà pubblicato a breve.</p></div>';
+    if (!g) return '<div class="scoreboard"><div class="sb-label">Prossima partita</div><p class="match-meta" style="margin:1.5rem 0">Girone e calendario in arrivo: li pubblicheremo appena la FIBS li comunicherà.</p></div>';
     var d = parseDate(g.data, g.ora);
     var us = '<div class="team"><img src="assets/img/logo-240.png" alt="">Eagles</div>';
     var them = '<div class="team"><div class="team-badge">' + esc(g.avversario.charAt(0)) + "</div>" + esc(g.avversario) + "</div>";
@@ -747,7 +747,8 @@
       });
       if (cur === "Risultati") items.reverse();
       list.classList.remove("visible");
-      list.innerHTML = items.map(function (x) { return ticket(x[0]); }).join("") || '<p class="empty">Nessuna partita.</p>';
+      list.innerHTML = items.map(function (x) { return ticket(x[0]); }).join("") || (GAMES.length ? '<p class="empty">Nessuna partita.</p>' :
+        '<p class="empty">Il girone non è ancora stato definito: il calendario arriverà appena la FIBS pubblicherà i gironi. Attiva le notifiche per saperlo per primo!</p>');
       requestAnimationFrame(function () { list.classList.add("visible"); });
     }
     filters.innerHTML = ["Tutte", "Da giocare", "Risultati", "In casa", "Trasferta"].map(function (c) { return '<button class="chip' + (c === cur ? " active" : "") + '">' + c + "</button>"; }).join("");

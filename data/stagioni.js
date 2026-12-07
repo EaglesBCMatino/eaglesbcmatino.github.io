@@ -25,22 +25,14 @@ window.EAGLES_STAGIONI = [
     campionati: [
       {
         nome: "Serie C Federale",
-        girone: "",
+        girone: "da definire",
         piazzamento: "",
-        note: "La prima stagione ufficiale degli Eagles.",
-        classifica: [
-          { squadra: "Eagles B.C. Matino",                   G: 0, V: 0, P: 0 },
-          { squadra: "Tritons Taranto",                      G: 0, V: 0, P: 0 },
-          { squadra: "B.C. Bari Warriors",                   G: 0, V: 0, P: 0 },
-          { squadra: "Astracomm Gas e Luce Fovea Baseball",  G: 0, V: 0, P: 0 }
-        ],
+        note: "La prima stagione ufficiale degli Eagles. Girone e avversari non sono ancora stati comunicati: il calendario arriverà appena la FIBS pubblicherà i gironi.",
+        classifica: [],
         partite: [
-          { data: "", ora: "", casa: true,  avversario: "Tritons Taranto",                     campo: "Delle Castelle, Matino", risultato: null },
-          { data: "", ora: "", casa: false, avversario: "Tritons Taranto",                     campo: "", risultato: null },
-          { data: "", ora: "", casa: true,  avversario: "B.C. Bari Warriors",                  campo: "Delle Castelle, Matino", risultato: null },
-          { data: "", ora: "", casa: false, avversario: "B.C. Bari Warriors",                  campo: "", risultato: null },
-          { data: "", ora: "", casa: true,  avversario: "Astracomm Gas e Luce Fovea Baseball", campo: "Delle Castelle, Matino", risultato: null },
-          { data: "", ora: "", casa: false, avversario: "Astracomm Gas e Luce Fovea Baseball", campo: "", risultato: null }
+          /* Quando esce il calendario, aggiungi qui le partite, ad esempio:
+          { data: "2027-04-11", ora: "15:30", casa: true, avversario: "Nome squadra", campo: "Delle Castelle, Matino", risultato: null },
+          */
         ]
       }
     ]
