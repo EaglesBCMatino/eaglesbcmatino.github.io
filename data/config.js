@@ -59,8 +59,8 @@ window.EAGLES_CONFIG = {
        es. "assets/docs/modello-organizzativo.pdf". Se vuoti compare
        "in fase di adozione". */
   safeguarding: {
-    responsabile: "Cinzia Giorgia Domenica Coppola",
-    email: "cinziacoppola55@gmail.com",        // ← email del responsabile (lascia "" per non mostrarla)
+    responsabile: "Cinzia Coppola",
+    email: "",        // ← email del responsabile (lascia "" per non mostrarla)
     telefono: "",
     dataAdozione: "2026-11-29",                // approvati dall'Assemblea dei soci del 29/11/2026
     modello: "assets/docs/modello-organizzativo.pdf",
