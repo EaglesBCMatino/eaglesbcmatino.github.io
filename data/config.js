@@ -60,7 +60,7 @@ window.EAGLES_CONFIG = {
        "in fase di adozione". */
   safeguarding: {
     responsabile: "Cinzia Coppola",
-    email: "",        // ← email del responsabile (lascia "" per non mostrarla)
+    email: "eaglesbcmatino@gmail.com",        // ← email del responsabile (lascia "" per non mostrarla)
     telefono: "",
     dataAdozione: "2026-11-29",                // approvati dall'Assemblea dei soci del 29/11/2026
     modello: "assets/docs/modello-organizzativo.pdf",
