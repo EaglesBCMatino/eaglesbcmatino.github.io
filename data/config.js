@@ -9,7 +9,7 @@ window.EAGLES_CONFIG = {
   dominio: "",
 
   sedeLegale: "Via Padova 24, 73046 Matino (LE)",
-  codiceFiscale: "",                      // ← da inserire appena disponibile
+  codiceFiscale: "90063800750",
   emailPrivacy: "eaglesbcmatino@gmail.com",
 
   nomeSquadra: "Eagles B.C. Matino",
@@ -26,6 +26,7 @@ window.EAGLES_CONFIG = {
 
   contatti: {
     email: "eaglesbcmatino@gmail.com",
+    pec: "minogiuri@pec.it",                 // ← PEC della società (lascia "" per non mostrarla)
     telefono: "",                            // ← lascia "" per non mostrarlo
     indirizzoCampo: "Campo da baseball “Delle Castelle”, Matino (LE)",
     lat: 40.0371817,

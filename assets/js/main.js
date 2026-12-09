@@ -179,6 +179,7 @@
       "<div><h4>Il sito</h4><ul>" + LINKS.reduce(function (acc, l) { return acc.concat(l.sub || [l]); }, []).map(function (l) { return '<li><a href="' + l.href + '">' + esc(l.label) + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Contatti</h4><ul>" +
       (c.email ? '<li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></li>" : "") +
+      (c.pec ? '<li>PEC: <a href="mailto:' + esc(c.pec) + '">' + esc(c.pec) + "</a></li>" : "") +
       (c.telefono ? '<li><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></li>" : "") +
       "<li>" + esc(c.indirizzoCampo) + "</li>" +
       '<li><a class="footer-sg" href="safeguarding.html">\ud83d\udee1 Safeguarding e tutela dei tesserati</a></li></ul></div>' +
@@ -775,6 +776,7 @@
     if (info) {
       info.innerHTML =
         (c.email ? '<div class="info-item"><div class="ico">✉</div><div><h4>Email</h4><p><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p></div></div>" : "") +
+        (c.pec ? '<div class="info-item"><div class="ico">✉</div><div><h4>PEC</h4><p><a href="mailto:' + esc(c.pec) + '">' + esc(c.pec) + "</a></p></div></div>" : "") +
         (c.telefono ? '<div class="info-item"><div class="ico">☎</div><div><h4>Telefono</h4><p><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></p></div></div>" : "") +
         (socialsHTML() ? '<div class="info-item"><div class="ico">★</div><div><h4>Social</h4><div class="socials" style="margin-top:.4rem">' + socialsHTML().replace(/fill:#fff/g, "") + "</div></div></div>" : "");
     }
