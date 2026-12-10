@@ -26,7 +26,7 @@ window.EAGLES_CONFIG = {
 
   contatti: {
     email: "eaglesbcmatino@gmail.com",
-    pec: "minogiuri@pec.it",                 // ← PEC della società (lascia "" per non mostrarla)
+    pec: "eaglesbcmatino@pec.it",                 // ← PEC della società (lascia "" per non mostrarla)
     telefono: "",                            // ← lascia "" per non mostrarlo
     indirizzoCampo: "Campo da baseball “Delle Castelle”, Matino (LE)",
     lat: 40.0371817,
