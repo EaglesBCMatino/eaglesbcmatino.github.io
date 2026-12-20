@@ -26,7 +26,7 @@ window.EAGLES_CONFIG = {
 
   contatti: {
     email: "eaglesbcmatino@gmail.com",
-    pec: "eaglesbcmatino@pec.it",                 // ← PEC della società (lascia "" per non mostrarla)
+    pec: "minogiuri@pec.it",                 // ← PEC della società (lascia "" per non mostrarla)
     telefono: "",                            // ← lascia "" per non mostrarlo
     indirizzoCampo: "Campo da baseball “Delle Castelle”, Matino (LE)",
     lat: 40.0371817,
@@ -38,10 +38,10 @@ window.EAGLES_CONFIG = {
 
   // Lascia "" i social che non usate: non verranno mostrati.
   social: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61597700976730",
+    instagram: "https://www.instagram.com/eagles_bc_matino/",
     youtube: "",
-    tiktok: ""
+    tiktok: "https://www.tiktok.com/@eagles.bc.matino"
   },
 
 
@@ -59,8 +59,8 @@ window.EAGLES_CONFIG = {
        es. "assets/docs/modello-organizzativo.pdf". Se vuoti compare
        "in fase di adozione". */
   safeguarding: {
-    responsabile: "Cinzia Coppola",
-    email: "eaglesbcmatino@gmail.com",        // ← email del responsabile (lascia "" per non mostrarla)
+    responsabile: "Cinzia Giorgia Domenica Coppola",
+    email: "cinziacoppola55@gmail.com",        // ← email del responsabile (lascia "" per non mostrarla)
     telefono: "",
     dataAdozione: "2026-11-29",                // approvati dall'Assemblea dei soci del 29/11/2026
     modello: "assets/docs/modello-organizzativo.pdf",
