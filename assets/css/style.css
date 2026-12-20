@@ -1085,3 +1085,14 @@ html.show-splash body::after { content: ""; position: fixed; inset: 0; backgroun
 .social-pills--stack { flex-direction: column; }
 .social-pills--stack .social-pill { width: 100%; }
 @media (max-width: 560px) { .social-pill { width: 100%; } }
+
+/* social piccoli sopra la pallina "torna su" */
+.float-social { position: fixed; right: 23px; bottom: 82px; z-index: 40; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.float-social__btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.3);
+  opacity: 0; transform: translateY(14px) scale(.6); transition: opacity .3s, transform .35s var(--ease); transition-delay: calc(var(--i) * 60ms); }
+.float-social__btn svg { width: 21px; height: 21px; fill: #fff; }
+.float-social.show { pointer-events: auto; }
+.float-social.show .float-social__btn { opacity: 1; transform: none; }
+.float-social.show .float-social__btn:hover { transform: scale(1.12); }
+body.has-install-bar .float-social { bottom: 160px; }
+@media (max-width: 560px) { .float-social { right: 25px; gap: 8px; } .float-social__btn { width: 40px; height: 40px; } .float-social__btn svg { width: 19px; height: 19px; } }

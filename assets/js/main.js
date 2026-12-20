@@ -206,7 +206,15 @@
       '</div><div class="copy"><span>© ' + new Date().getFullYear() + " " + esc(CFG.societa) + (CFG.codiceFiscale ? " · C.F. " + esc(CFG.codiceFiscale) : "") +
       '<br><small class="credits">Sito sviluppato da Francesco Giuri</small>' +
       '</span><span><a href="privacy.html">Privacy e cookie</a> · Affiliata FIBS</span></div></div></footer>' +
-      '<button class="to-top" aria-label="Torna su"><img src="' + BALL + '" alt=""></button>';
+      '<button class="to-top" aria-label="Torna su"><img src="' + BALL + '" alt=""></button>' + floatSocial();
+  }
+  /* social piccoli sopra la pallina "torna su" (compaiono insieme a lei) */
+  function floatSocial() {
+    var s = CFG.social || {}, ks = Object.keys(ICONS).filter(function (k) { return s[k]; });
+    if (!ks.length) return "";
+    return '<div class="float-social">' + ks.map(function (k, i) {
+      return '<a class="float-social__btn social-pill--' + k + '" style="--i:' + (ks.length - 1 - i) + '" href="' + esc(s[k]) + '" target="_blank" rel="noopener" aria-label="' + SOC_NOMI[k] + '" title="' + SOC_NOMI[k] + '">' + ICONS[k] + "</a>";
+    }).join("") + "</div>";
   }
 
   /* ---------- loader e transizioni ---------- */
@@ -268,7 +276,7 @@
   }
 
   function initChrome() {
-    var header = $(".site-header"), fill = $(".basepath__fill"), ball = $(".basepath__ball"), top = $(".to-top");
+    var header = $(".site-header"), fill = $(".basepath__fill"), ball = $(".basepath__ball"), top = $(".to-top"), fsoc = $(".float-social");
     var btn = $(".menu-btn");
     if (btn) btn.addEventListener("click", function () {
       var open = document.body.classList.toggle("menu-open");
@@ -291,6 +299,7 @@
       if (ball) { ball.style.left = (p * 100) + "%"; ball.style.transform = "rotate(" + (y * .6) + "deg)"; ball.style.opacity = y > 10 ? 1 : 0; }
       if (header) header.classList.toggle("scrolled", y > 10);
       if (top) top.classList.toggle("show", y > 600);
+      if (fsoc) fsoc.classList.toggle("show", y > 600);
     };
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
     if (top) top.addEventListener("click", function () {
