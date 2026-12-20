@@ -149,6 +149,26 @@
       return '<a href="' + esc(s[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + ICONS[k] + "</a>";
     }).join("");
   }
+  /* pulsanti social grandi, con nome e @account (fascia "Seguici" e pagina Contatti) */
+  var SOC_NOMI = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
+  function socialHandle(k, u) {
+    var m;
+    if (k === "instagram" && (m = /instagram\.com\/([^\/?#]+)/.exec(u))) return "@" + m[1];
+    if ((k === "tiktok" || k === "youtube") && (m = /\/(@[^\/?#]+)/.exec(u))) return m[1];
+    return CFG.societa ? "Eagles B.C. Matino" : "";
+  }
+  function socialPills() {
+    var s = CFG.social || {};
+    return Object.keys(ICONS).filter(function (k) { return s[k]; }).map(function (k) {
+      return '<a class="social-pill social-pill--' + k + '" href="' + esc(s[k]) + '" target="_blank" rel="noopener">' +
+        '<span class="social-pill__ico">' + ICONS[k] + "</span><span><strong>" + SOC_NOMI[k] + "</strong><small>" + esc(socialHandle(k, s[k])) + "</small></span></a>";
+    }).join("");
+  }
+  function socialBand() {
+    var p = socialPills(); if (!p || PAGE === "contatti") return "";
+    return '<section class="social-band"><div class="container"><div class="social-band__head"><div class="eyebrow">Resta aggiornato</div><h2>Seguici sui social</h2></div>' +
+      '<div class="social-pills">' + p + "</div></div></section>";
+  }
   /* logo sponsor: con link se c'\u00e8 il sito */
   function sponsorLogo(sp, cls) {
     var img = '<img src="' + esc(sp.logo) + '" alt="' + esc(sp.nome) + '" loading="lazy">';
@@ -171,7 +191,7 @@
   function renderFooter() {
     var el = $("#site-footer"); if (!el) return;
     var c = CFG.contatti || {}, soc = socialsHTML();
-    el.outerHTML = sponsorBand() +
+    el.outerHTML = socialBand() + sponsorBand() +
       '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
       '<div><div class="footer-brand"><img src="assets/img/logo-240.png" alt=""><div><strong>' + esc(CFG.societa) + "</strong><br><small>" + esc(CFG.motto) + "</small></div></div>" +
       "<p>Il baseball a Matino dal 1977. Campo “Delle Castelle”.</p>" + (soc ? '<div class="socials">' + soc + "</div>" : "") +
@@ -778,7 +798,7 @@
         (c.email ? '<div class="info-item"><div class="ico">✉</div><div><h4>Email</h4><p><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p></div></div>" : "") +
         (c.pec ? '<div class="info-item"><div class="ico">✉</div><div><h4>PEC</h4><p><a href="mailto:' + esc(c.pec) + '">' + esc(c.pec) + "</a></p></div></div>" : "") +
         (c.telefono ? '<div class="info-item"><div class="ico">☎</div><div><h4>Telefono</h4><p><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></p></div></div>" : "") +
-        (socialsHTML() ? '<div class="info-item"><div class="ico">★</div><div><h4>Social</h4><div class="socials" style="margin-top:.4rem">' + socialsHTML().replace(/fill:#fff/g, "") + "</div></div></div>" : "");
+        (socialPills() ? '<div class="contact-social"><h4>Seguici sui social</h4><div class="social-pills social-pills--stack">' + socialPills() + "</div></div>" : "");
     }
     var map = $("#map");
     // Google Maps: si carica solo al tocco (prima nessun dato inviato a Google)
