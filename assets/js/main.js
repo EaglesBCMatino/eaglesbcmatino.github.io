@@ -806,9 +806,10 @@
       info.innerHTML =
         (c.email ? '<div class="info-item"><div class="ico">✉</div><div><h4>Email</h4><p><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p></div></div>" : "") +
         (c.pec ? '<div class="info-item"><div class="ico">✉</div><div><h4>PEC</h4><p><a href="mailto:' + esc(c.pec) + '">' + esc(c.pec) + "</a></p></div></div>" : "") +
-        (c.telefono ? '<div class="info-item"><div class="ico">☎</div><div><h4>Telefono</h4><p><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></p></div></div>" : "") +
-        (socialPills() ? '<div class="contact-social"><h4>Seguici sui social</h4><div class="social-pills social-pills--stack">' + socialPills() + "</div></div>" : "");
+        (c.telefono ? '<div class="info-item"><div class="ico">☎</div><div><h4>Telefono</h4><p><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></p></div></div>" : "");
     }
+    var cs = $("#contact-social");
+    if (cs) { var sp = socialPills(); if (sp) cs.innerHTML = sp; else $("#contact-social-wrap").remove(); }
     var map = $("#map");
     // Google Maps: si carica solo al tocco (prima nessun dato inviato a Google)
     var gq = encodeURIComponent(c.mappaNome || (c.lat + "," + c.lon));

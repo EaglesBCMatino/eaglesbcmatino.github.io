@@ -1004,7 +1004,7 @@ table.stats.legal__table td:first-child { position: static; white-space: normal;
 .topic small { color: var(--muted); }
 .topic__go { margin-left: auto; font-size: 1.4rem; color: var(--gold-deep); transition: transform .3s var(--ease); }
 .topic:hover .topic__go { transform: translateX(4px); }
-.contact-grid .map { height: 380px; }
+.contact-grid .map { height: 300px; }
 
 /* scelta del programma di posta (solo computer) */
 .mail-modal { align-items: center; }
@@ -1096,3 +1096,11 @@ html.show-splash body::after { content: ""; position: fixed; inset: 0; backgroun
 .float-social.show .float-social__btn:hover { transform: scale(1.12); }
 body.has-install-bar .float-social { bottom: 160px; }
 @media (max-width: 560px) { .float-social { right: 25px; gap: 8px; } .float-social__btn { width: 40px; height: 40px; } .float-social__btn svg { width: 19px; height: 19px; } }
+
+/* contatti: in basso, contatti diretti e social a tutta larghezza */
+.contact-bottom { margin-top: 2.6rem; padding-top: 2.2rem; border-top: 1px solid var(--line); display: grid; gap: 2rem; }
+.contact-bottom .eyebrow { margin-bottom: .9rem; }
+.contact-bottom .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; }
+.contact-bottom .social-pills--stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+.contact-bottom .social-pill { min-width: 0; min-height: 74px; }
+@media (max-width: 860px) { .contact-bottom .info-list, .contact-bottom .social-pills--stack { grid-template-columns: 1fr; } }
