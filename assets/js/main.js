@@ -1011,6 +1011,23 @@
     draw();
   };
 
+  /* ---------- foto ingrandibili (pagina storia) ---------- */
+  document.addEventListener("click", function (e) {
+    var nb = e.target.closest("[data-album]");
+    if (nb) { var al = $(".album"); if (al) al.scrollBy({ left: +nb.getAttribute("data-album") * al.clientWidth * .8, behavior: "smooth" }); return; }
+    var im = e.target.closest("img[data-zoom]"); if (!im) return;
+    var box = $(".zoom-box");
+    if (!box) {
+      box = document.createElement("div"); box.className = "zoom-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+      box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>'; document.body.appendChild(box);
+      box.addEventListener("click", function () { box.classList.remove("open"); document.body.classList.remove("no-scroll"); });
+      document.addEventListener("keydown", function (k) { if (k.key === "Escape" && box.classList.contains("open")) box.click(); });
+    }
+    var cap = im.closest("figure") && im.closest("figure").querySelector("figcaption");
+    $("img", box).src = im.src; $("img", box).alt = im.alt; $("figcaption", box).textContent = cap ? cap.textContent : "";
+    box.classList.add("open"); document.body.classList.add("no-scroll");
+  });
+
   /* ---------- SAFEGUARDING ---------- */
   function sgDocs() {
     var sg = CFG.safeguarding || {};
@@ -1226,7 +1243,9 @@
     function closeModal() { if (!modal) return; var m = modal; modal = null; m.classList.remove("open"); setTimeout(function () { m.remove(); }, 300); }
     function onBack() {
       var lb = $(".lightbox.open"), other = $(".install-modal.open:not(.exit-modal)");
+      var zb = $(".zoom-box.open");
       if (lb) { var x = $(".lb-close", lb); if (x) x.click(); }                 // prima chiude foto aperte o finestre
+      else if (zb) zb.click();
       else if (other) other.click();
       else if (document.body.classList.contains("menu-open")) document.body.classList.remove("menu-open");
       else if (modal) closeModal();
