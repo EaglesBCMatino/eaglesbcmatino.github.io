@@ -1126,3 +1126,6 @@ body.has-install-bar .float-social { bottom: 160px; }
 .album-nav { display: flex; gap: .7rem; justify-content: center; }
 .album-nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--navy); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; transition: background .2s, transform .2s; }
 .album-nav button:hover { background: var(--gold); color: var(--navy-deep); transform: scale(1.08); }
+.tl-photo--ritratto { max-width: 260px; }
+.tl-item:nth-child(odd) .tl-photo--ritratto { margin-left: auto; }
+.tl-photo--ritratto img { aspect-ratio: 4/5; object-position: center top; }
