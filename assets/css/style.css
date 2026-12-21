@@ -1129,3 +1129,6 @@ body.has-install-bar .float-social { bottom: 160px; }
 .tl-photo--ritratto { max-width: 260px; }
 .tl-item:nth-child(odd) .tl-photo--ritratto { margin-left: auto; }
 .tl-photo--ritratto img { aspect-ratio: 4/5; object-position: center top; }
+.tl-card--eagles { border: 2px solid var(--gold); background: linear-gradient(180deg, #fff, #fbf6ea); }
+.tl-logo { display: block; width: 170px; height: auto; margin: .2rem auto .8rem; filter: drop-shadow(0 8px 14px rgba(7,21,56,.3)); transition: transform .4s var(--ease); }
+.tl-card--eagles:hover .tl-logo { transform: scale(1.06) rotate(-2deg); }
