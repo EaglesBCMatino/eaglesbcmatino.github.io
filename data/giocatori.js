@@ -43,14 +43,16 @@ window.EAGLES_GIOCATORI = [
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 12, nome: "Nuzzaci Gianluca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 33, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 27, nome: "Pantaleo Luca", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 32, nome: "Musio Gabriele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
-  { numero: 27, nome: "De Marco Armando", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+  { numero: 30, nome: "Seidita Manuele", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 23, nome: "Marsano Alessio", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
     battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } },
   { numero: 77, nome: "Giuri Cosimo", ruolo: "Manager", posizione: "MGR", staff: true, foto: "" },
-  { numero: null, nome: "Indino Michele", ruolo: "", posizione: "", staff: true, foto: "" }
+  { numero: null, nome: "Indino Michele", ruolo: "", posizione: "", staff: true, foto: "" },
+  { numero: 2, nome: "Indino Sergio", ruolo: "", posizione: "", batte: "", lancia: "", foto: "",
+    battuta: { G: 0, AB: 0, H: 0, "2B": 0, "3B": 0, HR: 0, R: 0, RBI: 0, BB: 0, SO: 0, SB: 0 } }
 ];
